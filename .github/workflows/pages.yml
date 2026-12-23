@@ -2,7 +2,7 @@ name: Deploy website (admin dashboard + web app) to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
     paths: ['mobile/**', 'admin-web/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
