@@ -1,0 +1,377 @@
+{
+ "run": "2026-12-12 (v2, after data reset)",
+ "database": "live Supabase uhsdhkudjhllpaybyaoj",
+ "passed": 41,
+ "total": 41,
+ "cases": [
+  {
+   "id": "TC-AUTH-01",
+   "req": "FR 1",
+   "title": "Sign-up creates the profile, phone number and charity profile (email confirmation on)",
+   "expected": "provider + pending charity + 2 phones + charity \"TC Food Bank\"",
+   "actual": "1 provider, 1 pending charity, 2 phones, charity \"TC Food Bank\"",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-AUTH-02",
+   "req": "NFR 2",
+   "title": "Someone signs up asking for the admin role",
+   "expected": "gets food_provider, not admin",
+   "actual": "food_provider",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-ONB-01",
+   "req": "FR 1",
+   "title": "A new food provider creates its organization and first branch",
+   "expected": "owner = provider, location from city, 1 phone",
+   "actual": "owner + location true, 1 phone",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-ONB-02",
+   "req": "NFR 2",
+   "title": "A driver account tries to create an organization",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-ONB-03",
+   "req": "FR 1",
+   "title": "Staff added by email are linked to their account (signed up before and after)",
+   "expected": "2 linked",
+   "actual": "2 linked",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR1-01",
+   "req": "FR 1",
+   "title": "Stock whose expiry date is before its received date",
+   "expected": "rejected",
+   "actual": "rejected (check constraint)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR1-02",
+   "req": "FR 1",
+   "title": "Expiry alert for stock expiring tomorrow / expired yesterday",
+   "expected": "critical / expired",
+   "actual": "critical / expired",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR1-03",
+   "req": "FR 1",
+   "title": "The same batch number twice in one branch",
+   "expected": "rejected",
+   "actual": "rejected (duplicate batch)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR2-01",
+   "req": "FR 2",
+   "title": "Waste-risk model returns a class with probabilities that sum to 1",
+   "expected": "Low/Medium/High, sum = 1",
+   "actual": "High, sum = 1.000000",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR2-02",
+   "req": "FR 2",
+   "title": "Nightly 7-day demand forecast is written by the deployed model",
+   "expected": "rows > 0, all dt-v1",
+   "actual": "7 rows for the test branch, 7 dt-v1",
+   "ms": 13,
+   "pass": true
+  },
+  {
+   "id": "TC-FR2-03",
+   "req": "FR 2",
+   "title": "Every stock batch gets an AI waste-risk level",
+   "expected": "0 batches without a level",
+   "actual": "0 of 1 without a level",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR2-04",
+   "req": "FR 2",
+   "title": "A new branch with no stock gets no made-up forecast",
+   "expected": "ready = false, 0 days",
+   "actual": "ready = false, 0 days",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR2-05",
+   "req": "FR 2",
+   "title": "After stock is added the forecast covers only the kinds of food the branch stocks",
+   "expected": "ready, 7 days, only Prepared Food",
+   "actual": "ready = true, 7 days, 0 other categories",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR3-01",
+   "req": "FR 3",
+   "title": "A sudden 400 kg waste record (usual: 4–6 kg a day) is flagged as a spike and notified",
+   "expected": "spike detected + notification",
+   "actual": "spike rows: 1, notifications: 4",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR4-01",
+   "req": "FR 4",
+   "title": "Stock expiring tomorrow gets a suggested discount",
+   "expected": "50%, suggested",
+   "actual": "50%, suggested",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR5-01",
+   "req": "FR 5",
+   "title": "Charity matching returns only verified charities with a 0–100 score",
+   "expected": "only verified, scores 0–100",
+   "actual": "1 charities, only verified = true",
+   "ms": 5,
+   "pass": true
+  },
+  {
+   "id": "TC-FR5-02",
+   "req": "FR 5",
+   "title": "Unverified (pending) charities never appear in the matches",
+   "expected": "0 unverified in results",
+   "actual": "0 unverified in results (1 unverified exist)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR5-03",
+   "req": "FR 5",
+   "title": "Charities without an app account are not offered donations",
+   "expected": "0 in results",
+   "actual": "0 without an account in results",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-01",
+   "req": "FR 6",
+   "title": "Donating food that has already expired",
+   "expected": "rejected by the database",
+   "actual": "rejected: Expired food cannot be donated (batch expired on 2026-12-11)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-02",
+   "req": "FR 6",
+   "title": "Charity accepts an offer → a delivery job is created automatically",
+   "expected": "delivery scheduled",
+   "actual": "delivery scheduled",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-03",
+   "req": "FR 6",
+   "title": "Driver tries to pick up before a food-safety check",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-04",
+   "req": "FR 6",
+   "title": "After a passed check the delivery goes picked up → in transit → delivered; donation and allocation follow",
+   "expected": "delivered / completed",
+   "actual": "delivered / completed",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-05",
+   "req": "FR 6",
+   "title": "8 kg in stock, 1 kg wasted, 7 kg donated and delivered → stock left",
+   "expected": "0 kg",
+   "actual": "0.00 kg",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR6-06",
+   "req": "FR 6",
+   "title": "The same batch is promised again in a second donation",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-FR7-01",
+   "req": "FR 7",
+   "title": "Admin dashboard reports waste and CO₂e for the whole platform, never negative",
+   "expected": "waste ≥ test waste (45 kg), CO₂e ≥ 0",
+   "actual": "waste 51.00 kg, CO₂e wasted 204.0 kg",
+   "ms": 243,
+   "pass": true
+  },
+  {
+   "id": "TC-FR7-02",
+   "req": "FR 7",
+   "title": "Admin KPI view returns the live totals",
+   "expected": "1 row",
+   "actual": "1 row(s)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-CHEF-01",
+   "req": "Chef",
+   "title": "\"I have eggs, tomatoes and cheese\" (English) returns halal recipes",
+   "expected": "≥ 1 recipe, 0 non-halal",
+   "actual": "8 recipes, 0 non-halal",
+   "ms": 1573,
+   "pass": true
+  },
+  {
+   "id": "TC-CHEF-02",
+   "req": "Chef",
+   "title": "\"عندي بيض وطماطم\" in Arabic returns translated recipes only",
+   "expected": "≥ 1 recipe, all in Arabic",
+   "actual": "8 recipes, 0 not in Arabic",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR1-01",
+   "req": "NFR 1",
+   "title": "Inventory screen query with both AI models",
+   "expected": "< 3000 ms",
+   "actual": "37 ms",
+   "ms": 37,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR1-02",
+   "req": "NFR 1",
+   "title": "Restaurant dashboard (KPIs, charts, AI)",
+   "expected": "< 3000 ms",
+   "actual": "5 ms",
+   "ms": 5,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR1-03",
+   "req": "NFR 1",
+   "title": "Ask the Chef answer (search in 12,000 recipes)",
+   "expected": "< 3000 ms",
+   "actual": "389 ms",
+   "ms": 389,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-01",
+   "req": "NFR 2",
+   "title": "A charity account tries to add stock to a restaurant",
+   "expected": "blocked",
+   "actual": "blocked by RLS",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-02",
+   "req": "NFR 2",
+   "title": "A user tries to make himself admin",
+   "expected": "blocked",
+   "actual": "blocked by RLS",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-03",
+   "req": "NFR 2",
+   "title": "A driver tries to reject a charity's donation offer",
+   "expected": "blocked (0 rows)",
+   "actual": "blocked (0 rows)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-04",
+   "req": "NFR 2",
+   "title": "A visitor who is not logged in reads the users table",
+   "expected": "0 rows",
+   "actual": "0 rows visible",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-05",
+   "req": "NFR 2",
+   "title": "Row Level Security is switched on for every table",
+   "expected": "0 tables without RLS",
+   "actual": "0 tables without RLS",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-06",
+   "req": "NFR 2",
+   "title": "A charity whose account is pending tries to accept an offer",
+   "expected": "blocked (0 rows)",
+   "actual": "blocked (0 rows)",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR2-07",
+   "req": "NFR 2",
+   "title": "A restaurant account opens the platform (admin) dashboard",
+   "expected": "blocked",
+   "actual": "blocked",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR3-01",
+   "req": "NFR 3",
+   "title": "Waste record with a negative quantity",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR3-02",
+   "req": "NFR 3",
+   "title": "Waste record dated in the future",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  },
+  {
+   "id": "TC-NFR3-03",
+   "req": "NFR 3",
+   "title": "Charity e-mail without a valid format",
+   "expected": "rejected",
+   "actual": "rejected",
+   "ms": null,
+   "pass": true
+  }
+ ]
+}

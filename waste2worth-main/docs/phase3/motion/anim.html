@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"/>
+<style>
+/*FONTS*/
+:root{--g:#156A5C;--g2:#1F8A76;--mint:#8CD8C6;--sec:#A3EFD8;--ink:#0E2B24;--mute:#5B6B66;--line:#DCEFE7;--org:#FF8A3D;--red:#E5484D;--amb:#F5A524}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#0A1A17}
+body{font-family:'Cairo',sans-serif;direction:rtl}
+svg.i{width:1em;height:1em;display:inline-block;vertical-align:middle}
+.sc{position:absolute;inset:0;overflow:hidden;visibility:hidden}
+.dark{background:radial-gradient(130% 75% at 50% 35%,#17403A 0%,#0A1A17 72%);color:#fff}
+.light{background:radial-gradient(120% 70% at 50% 30%,#FFFFFF 0%,#E8FBF3 55%,#C9F3E3 100%);color:var(--ink)}
+.brandbg{background:linear-gradient(160deg,#0F5A4D 0%,#156A5C 45%,#1F8A76 100%);color:#fff}
+.abs{position:absolute}
+.h{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;font-size:86px;line-height:1.22}
+.h2{position:absolute;left:70px;right:70px;text-align:center;font-weight:700;font-size:52px;line-height:1.35}
+.w{display:inline-block;white-space:pre}
+.o{color:var(--org)} .gr{color:var(--g2)} .mt{color:var(--sec)}
+.big{font-weight:900;font-size:230px;line-height:1;letter-spacing:-4px;direction:ltr;unicode-bidi:isolate}
+.cap{font-size:44px;font-weight:700;opacity:.9}
+.lat{font-family:'Cairo';direction:ltr;unicode-bidi:isolate}
+.tag{display:inline-flex;align-items:center;gap:14px;border-radius:999px;padding:14px 34px;font-size:40px;font-weight:700}
+/* phone */
+.phone{position:absolute;width:640px;height:1220px;left:220px;top:520px;border-radius:78px;background:#0E2B24;padding:18px;box-shadow:0 60px 120px rgba(14,43,36,.35),0 0 0 2px rgba(255,255,255,.4) inset}
+.scr{position:absolute;inset:18px;border-radius:62px;background:#F4FFF9;overflow:hidden}
+.notch{position:absolute;top:30px;left:50%;width:170px;height:40px;margin-left:-85px;border-radius:30px;background:#0E2B24;z-index:5}
+.pv{position:absolute;inset:0;padding:110px 34px 30px}
+.ph{background:linear-gradient(120deg,#156A5C,#1F8A76);color:#fff;border-radius:34px;padding:26px 30px;font-size:40px;font-weight:900;display:flex;align-items:center;gap:16px;margin-bottom:24px}
+.ph svg{font-size:46px}
+.card{background:#fff;border-radius:28px;padding:22px 26px;box-shadow:0 6px 18px rgba(21,106,92,.10);border:2px solid var(--line);margin-bottom:18px;color:var(--ink)}
+.row{display:flex;align-items:center;gap:16px}
+.dot{width:22px;height:22px;border-radius:50%;flex:none}
+.chip{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 18px;font-size:28px;font-weight:700;white-space:nowrap}
+.cg{background:#DDF5EC;color:#0F6B4F}.co{background:#FFF1E2;color:#B35A07}.cr{background:#FFE2E2;color:#C0262D}
+.nm{font-size:36px;font-weight:700;flex:1}
+.sm{font-size:28px;color:var(--mute);font-weight:500}
+.btn{display:flex;align-items:center;justify-content:center;gap:14px;border-radius:26px;background:linear-gradient(120deg,#156A5C,#1F8A76);color:#fff;font-size:40px;font-weight:900;height:104px;position:relative;overflow:hidden}
+.ripple{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.5);left:50%;top:50%;margin:-20px}
+.side{position:absolute;font-size:38px;font-weight:700;background:#fff;color:var(--ink);border-radius:999px;padding:14px 30px;box-shadow:0 14px 34px rgba(14,43,36,.16);display:flex;align-items:center;gap:12px;white-space:nowrap}
+.side svg{color:var(--g2)}
+</style></head>
+<body>
+
+<!-- 01 hook -->
+<section class="sc dark" id="s1">
+  <div class="h" style="top:230px" id="s1a"><span class="w">الأكل </span><span class="w">ده </span><span class="w">لسه </span><span class="w mt">سليم</span></div>
+  <svg class="abs" id="s1plate" viewBox="-300 -300 600 600" style="left:240px;top:640px;width:600px;height:600px">
+    <circle r="290" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="14"/>
+    <circle id="s1ring" r="290" fill="none" stroke="#FF8A3D" stroke-width="14" stroke-linecap="round" stroke-dasharray="1822" stroke-dashoffset="1822" transform="rotate(-90)"/>
+    <g id="s1dish">
+      <circle r="235" fill="#F2F7F5"/><circle r="185" fill="#FFFFFF" stroke="#DCEAE5" stroke-width="6"/>
+      <g class="food"><ellipse cx="-40" cy="10" rx="110" ry="80" fill="#F6E7C1"/><ellipse cx="-60" cy="-10" rx="60" ry="40" fill="#FBF1D6"/></g>
+      <g class="food"><path d="M40,-110 q90,-10 95,60 q0,60 -70,60 q-60,-10 -45,-70z" fill="#C9772E"/><path d="M60,-80 q40,0 45,30" stroke="#A85F1F" stroke-width="8" fill="none"/></g>
+      <g class="food"><circle cx="60" cy="90" r="34" fill="#E5484D"/><circle cx="110" cy="60" r="26" fill="#E5484D"/><circle cx="62" cy="80" r="10" fill="#FF8A8D"/></g>
+      <g class="food"><circle cx="-110" cy="100" r="30" fill="#3DBE7A"/><circle cx="-60" cy="125" r="26" fill="#2FA56A"/><circle cx="-140" cy="55" r="22" fill="#57D392"/></g>
+    </g>
+    <g id="s1hand"><line x1="0" y1="0" x2="0" y2="-120" stroke="#FF8A3D" stroke-width="0" stroke-linecap="round"/></g>
+  </svg>
+  <div class="abs" id="s1clock" style="left:0;right:0;top:1300px;text-align:center;font-size:64px;font-weight:900;color:#FF8A3D"><span class="lat" id="s1time">00:00</span></div>
+  <svg class="abs" id="s1bin" viewBox="0 0 300 320" style="left:390px;top:1440px;width:300px;height:320px">
+    <rect x="40" y="70" width="220" height="240" rx="24" fill="#2A3A36"/><rect x="20" y="40" width="260" height="40" rx="16" fill="#3A4D48"/><rect x="115" y="14" width="70" height="30" rx="10" fill="#3A4D48"/>
+    <rect x="90" y="110" width="16" height="160" rx="8" fill="#1C2926"/><rect x="142" y="110" width="16" height="160" rx="8" fill="#1C2926"/><rect x="194" y="110" width="16" height="160" rx="8" fill="#1C2926"/>
+  </svg>
+  <div class="h" style="top:230px" id="s1b"><span class="w">بعد </span><span class="w">ساعة… </span><br/><span class="w o">هيبقى </span><span class="w o">في </span><span class="w o">الزبالة</span></div>
+</section>
+
+<!-- 02 numbers -->
+<section class="sc dark" id="s2">
+  <div class="abs" id="s2a" style="left:0;right:0;top:420px;text-align:center">
+    <div class="tag" style="background:rgba(255,138,61,.15);color:#FF8A3D">في سنة 2022 بس</div>
+    <div class="big o" style="margin-top:50px"><span id="s2n">0.00</span></div>
+    <div style="font-size:96px;font-weight:900;margin-top:10px">مليار طن أكل</div>
+    <div class="cap" style="margin-top:6px">اترمى في العالم</div>
+  </div>
+  <div class="abs" id="s2b" style="left:0;right:0;top:330px;text-align:center">
+    <svg viewBox="-260 -260 520 520" style="width:560px;height:560px">
+      <circle r="230" fill="rgba(255,255,255,.08)"/>
+      <path id="s2slice4" d="M0,0 L0,-230 A230,230 0 1,1 -218.7,-71.1 Z" fill="#2E5A52"/>
+      <g id="s2slice"><path d="M0,0 L-218.7,-71.1 A230,230 0 0,1 0,-230 Z" fill="#FF8A3D"/></g>
+      <circle r="120" fill="#0F2622"/>
+      <text y="30" text-anchor="middle" font-size="92" font-weight="900" fill="#FF8A3D" font-family="Cairo">1/5</text>
+    </svg>
+    <div style="font-size:84px;font-weight:900;margin-top:20px">خُمس الأكل</div>
+    <div class="cap">اللي بيوصل للناس… <span class="o">بيترمي</span></div>
+  </div>
+  <div class="abs" id="s2c" style="left:0;right:0;top:300px;text-align:center">
+    <div class="cap" style="margin-bottom:20px">البيوت لوحدها بترمي</div>
+    <div id="s2grid" style="display:grid;grid-template-columns:repeat(12,56px);gap:16px;justify-content:center;margin:0 auto;width:900px"></div>
+    <div style="font-size:96px;font-weight:900;margin-top:50px">أكتر من مليار وجبة</div>
+    <div class="h2 o" style="position:static;margin-top:6px">كل يوم</div>
+  </div>
+</section>
+
+<!-- 03 hunger -->
+<section class="sc dark" id="s3">
+  <div id="s3grid" class="abs" style="left:90px;right:90px;top:250px;display:grid;grid-template-columns:repeat(10,1fr);gap:22px;font-size:64px;color:rgba(163,239,216,.25)"></div>
+  <div class="abs" id="s3a" style="left:0;right:0;top:880px;text-align:center">
+    <div class="tag" style="background:rgba(163,239,216,.12);color:var(--sec)">وفي نفس الوقت</div>
+    <div class="big mt" style="margin-top:26px;font-size:210px"><span id="s3n">0</span></div>
+    <div style="font-size:90px;font-weight:900">مليون إنسان</div>
+    <div class="cap">بيناموا <span class="o">جعانين</span></div>
+  </div>
+  <div class="abs" id="s3b" style="left:0;right:0;top:640px;height:700px">
+    <div class="abs" style="right:110px;top:120px;width:300px;height:300px;border-radius:50%;background:rgba(255,138,61,.14);display:grid;place-items:center;font-size:150px;color:#FF8A3D" id="s3food">__ICON:soup__</div>
+    <div class="abs" style="left:110px;top:120px;width:300px;height:300px;border-radius:50%;background:rgba(163,239,216,.12);display:grid;place-items:center;font-size:150px;color:var(--sec)" id="s3ppl">__ICON:users__</div>
+    <svg class="abs" style="left:410px;top:250px;width:260px;height:40px" viewBox="0 0 260 40"><line id="s3line" x1="0" y1="20" x2="260" y2="20" stroke="#fff" stroke-width="8" stroke-dasharray="18 16" opacity=".5"/></svg>
+    <div class="abs" id="s3x" style="left:490px;top:215px;width:100px;height:100px;border-radius:50%;background:#E5484D;display:grid;place-items:center;font-size:64px;color:#fff">__ICON:x__</div>
+    <div class="abs" style="right:110px;top:440px;width:300px;text-align:center;font-size:40px;font-weight:700">الأكل موجود</div>
+    <div class="abs" style="left:110px;top:440px;width:300px;text-align:center;font-size:40px;font-weight:700">واللي محتاجه</div>
+  </div>
+  <div class="h" id="s3c" style="top:1420px;font-size:72px">بس <span class="o">مش بيوصل</span> للي محتاجه</div>
+</section>
+
+<!-- 04 egypt survey -->
+<section class="sc dark" id="s4">
+  <div class="h" id="s4a" style="top:200px;font-size:72px">سألنا <span class="mt">80</span> شخص في مصر</div>
+  <div id="s4ppl" class="abs" style="left:150px;right:150px;top:400px;display:grid;grid-template-columns:repeat(5,1fr);gap:20px;font-size:120px;color:rgba(255,255,255,.3);justify-items:center"></div>
+  <div class="abs" id="s4b" style="left:0;right:0;top:880px;text-align:center">
+    <div class="big o" style="font-size:200px"><span id="s4n">0</span>%</div>
+    <div class="cap">بيرموا أكل <span class="o">كل أسبوع</span> على الأقل</div>
+  </div>
+  <div class="abs" id="s4c" style="left:110px;right:110px;top:1290px">
+    <div class="rs card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff;display:flex;gap:26px;align-items:center;font-size:46px;font-weight:700"><span style="font-size:64px;color:#FF8A3D">__ICON:chef-hat__</span>بنعمل أكل أكتر من اللازم</div>
+    <div class="rs card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff;display:flex;gap:26px;align-items:center;font-size:46px;font-weight:700"><span style="font-size:64px;color:#FF8A3D">__ICON:calendar-x__</span>بننسى تاريخ الصلاحية</div>
+    <div class="rs card" style="background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.12);color:#fff;display:flex;gap:26px;align-items:center;font-size:46px;font-weight:700"><span style="font-size:64px;color:#FF8A3D">__ICON:unlink__</span>مفيش طريقة سهلة نتبرع بيه</div>
+  </div>
+</section>
+
+<!-- 05 planet -->
+<section class="sc dark" id="s5">
+  <div class="abs" id="s5glow" style="left:140px;top:420px;width:800px;height:800px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.55),rgba(229,72,77,0) 65%)"></div>
+  <svg class="abs" id="s5globe" viewBox="-200 -200 400 400" style="left:240px;top:520px;width:600px;height:600px">
+    <circle r="190" fill="#1F8A76"/>
+    <path d="M-120,-90 q40,-40 90,-20 q20,30 -10,50 q-40,10 -50,50 q-30,10 -40,-20z M40,-140 q60,0 90,40 q-10,40 -60,30 q-30,-30 -30,-70z M30,20 q50,-10 80,30 q10,60 -40,90 q-40,-20 -30,-60 q-20,-20 -10,-60z" fill="#8CD8C6"/>
+    <g fill="none" stroke="rgba(255,255,255,.25)" stroke-width="3"><ellipse rx="190" ry="70"/><ellipse rx="70" ry="190"/><line x1="-190" x2="190"/></g>
+    <circle id="s5heat" r="190" fill="#FF6A2B" opacity="0"/>
+  </svg>
+  <div class="abs" id="s5th" style="left:860px;top:560px;width:70px;height:520px;border-radius:40px;background:rgba(255,255,255,.12);overflow:hidden"><div id="s5thv" style="position:absolute;bottom:0;left:0;right:0;height:20%;background:linear-gradient(#FF8A3D,#E5484D)"></div></div>
+  <div class="abs" id="s5a" style="left:0;right:0;top:1250px;text-align:center">
+    <div class="cap">الأكل اللي بيترمي مسؤول عن</div>
+    <div style="font-size:200px;font-weight:900;line-height:1.05" class="o">لحد <span class="lat"><span id="s5n">0</span>%</span></div>
+    <div class="cap">من الانبعاثات اللي <span class="o">بتسخّن كوكبنا</span></div>
+  </div>
+  <div class="h" id="s5b" style="top:220px;font-size:70px">مش بس <span class="o">فلوس ضايعة</span></div>
+</section>
+
+<!-- 06 solution -->
+<section class="sc light" id="s6">
+  <div class="abs" id="s6dark" style="inset:0;background:#0A1A17"></div>
+  <div class="abs" id="s6wipe" style="left:540px;top:900px;width:10px;height:10px;margin:-5px;border-radius:50%;background:radial-gradient(circle,#FFFFFF 0%,#E8FBF3 60%,#C9F3E3 100%)"></div>
+  <svg class="abs" id="s6ring" viewBox="-300 -300 600 600" style="left:240px;top:420px;width:600px;height:600px"><circle r="270" fill="none" stroke="#1F8A76" stroke-width="16" stroke-dasharray="60 34" stroke-linecap="round" opacity=".6"/></svg>
+  <div class="abs" id="s6logo" style="left:340px;top:520px;width:400px;height:400px;border-radius:110px;background:#fff;box-shadow:0 40px 90px rgba(21,106,92,.25);display:grid;place-items:center"><img src="__LOGO__" style="width:320px"/></div>
+  <div class="abs" id="s6word" style="left:0;right:0;top:1060px;text-align:center;font-size:150px;font-weight:900;color:var(--ink);direction:ltr;letter-spacing:-3px">Waste<span style="color:#1F8A76">2</span>Worth</div>
+  <div class="h2" id="s6tag" style="top:1270px;font-size:56px">أبلكيشن بيحوّل الأكل اللي كان هيترمي<br/><span class="gr" style="font-weight:900;font-size:90px">لقيمة</span></div>
+  <div id="s6spark" class="abs" style="left:540px;top:720px"></div>
+</section>
+
+<!-- 07 roles -->
+<section class="sc light" id="s7">
+  <div class="h" id="s7t" style="top:200px;font-size:74px">كل أطراف الحكاية<br/><span class="gr">في مكان واحد</span></div>
+  <svg class="abs" viewBox="0 0 1080 1920" style="inset:0;width:1080px;height:1920px">
+    <g stroke="#1F8A76" stroke-width="8" stroke-dasharray="20 16" fill="none" opacity=".55" id="s7lines">
+      <line x1="540" y1="1000" x2="260" y2="700"/><line x1="540" y1="1000" x2="820" y2="700"/><line x1="540" y1="1000" x2="260" y2="1340"/><line x1="540" y1="1000" x2="820" y2="1340"/>
+    </g>
+    <g id="s7flow" fill="#FF8A3D"></g>
+  </svg>
+  <div class="abs" id="s7c" style="left:400px;top:860px;width:280px;height:280px;border-radius:80px;background:#fff;box-shadow:0 30px 70px rgba(21,106,92,.22);display:grid;place-items:center"><img src="__LOGO__" style="width:220px"/></div>
+  <div class="role abs" style="left:110px;top:560px;width:300px;text-align:center"><div class="rb" style="width:220px;height:220px;margin:0 auto;border-radius:66px;background:linear-gradient(140deg,#156A5C,#1F8A76);color:#fff;display:grid;place-items:center;font-size:110px">__ICON:store__</div><div style="font-size:42px;font-weight:900;margin-top:14px">مطعم · سوبر ماركت · بيت</div></div>
+  <div class="role abs" style="left:670px;top:560px;width:300px;text-align:center"><div class="rb" style="width:220px;height:220px;margin:0 auto;border-radius:66px;background:linear-gradient(140deg,#B35A07,#FF8A3D);color:#fff;display:grid;place-items:center;font-size:110px">__ICON:heart-handshake__</div><div style="font-size:42px;font-weight:900;margin-top:14px">جمعية خيرية</div></div>
+  <div class="role abs" style="left:110px;top:1200px;width:300px;text-align:center"><div class="rb" style="width:220px;height:220px;margin:0 auto;border-radius:66px;background:linear-gradient(140deg,#1F5C99,#4A8FD6);color:#fff;display:grid;place-items:center;font-size:110px">__ICON:truck__</div><div style="font-size:42px;font-weight:900;margin-top:14px">سواق توصيل</div></div>
+  <div class="role abs" style="left:670px;top:1200px;width:300px;text-align:center"><div class="rb" style="width:220px;height:220px;margin:0 auto;border-radius:66px;background:linear-gradient(140deg,#0E2B24,#3F4946);color:#fff;display:grid;place-items:center;font-size:110px">__ICON:layout-dashboard__</div><div style="font-size:42px;font-weight:900;margin-top:14px">الأدمن</div></div>
+  <div class="h2" id="s7b" style="top:1600px;font-size:50px">وكل واحد ليه <span class="gr" style="font-weight:900">شاشات معمولة مخصوص ليه</span></div>
+</section>
+
+<!-- 08 provider inventory + forecast -->
+<section class="sc light" id="s8">
+  <div class="h" id="s8t" style="top:170px;font-size:72px"><span style="font-size:80px;color:#1F8A76">__ICON:store__</span> مقدّم الأكل</div>
+  <div class="h2" id="s8s" style="top:300px;font-size:46px;color:var(--mute)">مخزنك كله في لمحة</div>
+  <div class="phone" id="s8p"><div class="scr"><div class="notch"></div>
+    <div class="pv" id="s8v1">
+      <div class="ph">__ICON:package__ المخزن</div>
+      <div class="card inv"><div class="row"><span class="dot" style="background:#3DBE7A"></span><span class="nm">رز بسمتي</span><span class="chip cg">6 أيام</span></div><div class="sm" style="margin-top:6px">40 كجم</div></div>
+      <div class="card inv"><div class="row"><span class="dot" style="background:#F5A524"></span><span class="nm">زبادي</span><span class="chip co">يومين</span></div><div class="row" style="margin-top:8px"><span class="sm" style="flex:1">60 علبة</span><span class="chip co ai">__ICON:brain-circuit__ خطر متوسط</span></div></div>
+      <div class="card inv"><div class="row"><span class="dot" style="background:#E5484D"></span><span class="nm">سلطة خضرا</span><span class="chip cr">بكرة</span></div><div class="row" style="margin-top:8px"><span class="sm" style="flex:1">25 علبة</span><span class="chip cr ai">__ICON:brain-circuit__ خطر عالي</span></div></div>
+      <div class="card inv"><div class="row"><span class="dot" style="background:#3DBE7A"></span><span class="nm">فراخ مشوية</span><span class="chip cg">4 أيام</span></div><div class="sm" style="margin-top:6px">30 وجبة</div></div>
+      <div class="card inv"><div class="row"><span class="dot" style="background:#E5484D"></span><span class="nm">عيش فينو</span><span class="chip cr">النهارده</span></div><div class="row" style="margin-top:8px"><span class="sm" style="flex:1">80 رغيف</span><span class="chip cr ai">__ICON:brain-circuit__ خطر عالي</span></div></div>
+    </div>
+    <div class="pv" id="s8v2">
+      <div class="ph">__ICON:trending-up__ توقع الأسبوع الجاي</div>
+      <div class="card" style="padding:30px 22px 20px">
+        <div class="sm" style="margin-bottom:20px">الطلب المتوقع (وجبة)</div>
+        <div id="s8bars" style="display:flex;align-items:flex-end;justify-content:space-between;height:520px;gap:14px"></div>
+        <div style="display:flex;justify-content:space-between;margin-top:14px;font-size:24px;color:var(--mute);font-weight:700"><span>سبت</span><span>حد</span><span>اتنين</span><span>تلات</span><span>أربع</span><span>خميس</span><span>جمعة</span></div>
+      </div>
+      <div class="card row" style="background:#DDF5EC;border-color:#BFE8D8"><span style="font-size:50px;color:#1F8A76">__ICON:sparkles__</span><span style="font-size:32px;font-weight:700">جهّز على قد اللي هيتباع بس</span></div>
+    </div>
+  </div></div>
+  <div class="side" id="s8l1" style="right:40px;top:640px"><span class="dot" style="background:#3DBE7A"></span>تمام</div>
+  <div class="side" id="s8l2" style="right:20px;top:760px"><span class="dot" style="background:#F5A524"></span>خلّي بالك</div>
+  <div class="side" id="s8l3" style="right:40px;top:880px"><span class="dot" style="background:#E5484D"></span>الحق</div>
+  <div class="side" id="s8ai" style="left:30px;top:1500px">__ICON:brain-circuit__ الذكاء الاصطناعي</div>
+</section>
+
+<!-- 09 discount + donate -->
+<section class="sc light" id="s9">
+  <div class="h" id="s9t" style="top:170px;font-size:72px">قرّب يخلص؟ <span class="gr">ليه حل</span></div>
+  <div class="phone" id="s9p"><div class="scr"><div class="notch"></div>
+    <div class="pv" id="s9v1">
+      <div class="ph">__ICON:badge-percent__ خصم مقترح</div>
+      <div class="card" style="position:relative;padding:34px 30px">
+        <div style="height:300px;border-radius:24px;background:linear-gradient(140deg,#DDF5EC,#A3EFD8);display:grid;place-items:center;font-size:170px;color:#1F8A76">__ICON:salad__</div>
+        <div class="nm" style="margin-top:22px;font-size:44px">سلطة خضرا</div>
+        <div class="row" style="margin-top:8px"><span class="chip cr">تنتهي بكرة</span><span class="sm">25 علبة</span></div>
+        <div id="s9stamp" class="abs" style="left:24px;top:24px;width:200px;height:200px;border-radius:50%;background:#E5484D;color:#fff;display:grid;place-items:center;font-size:72px;font-weight:900;box-shadow:0 14px 30px rgba(229,72,77,.4)"><span class="lat">-30%</span></div>
+      </div>
+      <div class="card sm" style="font-size:30px">السبب: الصلاحية بكرة، والذكاء الاصطناعي شايف خطر عالي</div>
+      <div class="btn" id="s9btn">__ICON:hand-heart__ اتبرع بيه<span class="ripple" id="s9rip"></span></div>
+    </div>
+    <div class="pv" id="s9v2">
+      <div class="ph">__ICON:heart-handshake__ أنسب الجمعيات</div>
+      <div class="card ch"><div class="row"><svg viewBox="0 0 100 100" style="width:120px;height:120px;flex:none"><circle cx="50" cy="50" r="42" stroke="#E6F7F0" stroke-width="12" fill="none"/><circle class="arc" data-v="92" cx="50" cy="50" r="42" stroke="#1F8A76" stroke-width="12" fill="none" stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#0E2B24" font-family="Cairo" class="arct">0</text></svg><div style="flex:1"><div class="nm">بنك الطعام</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px"><span class="chip cg">محتاجة السلطة</span><span class="chip cg">2 كم</span></div></div></div></div>
+      <div class="card ch"><div class="row"><svg viewBox="0 0 100 100" style="width:120px;height:120px;flex:none"><circle cx="50" cy="50" r="42" stroke="#E6F7F0" stroke-width="12" fill="none"/><circle class="arc" data-v="78" cx="50" cy="50" r="42" stroke="#1F8A76" stroke-width="12" fill="none" stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#0E2B24" font-family="Cairo" class="arct">0</text></svg><div style="flex:1"><div class="nm">جمعية الخير</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px"><span class="chip cg">تستقبل 120</span><span class="chip co">5 كم</span></div></div></div></div>
+      <div class="card ch"><div class="row"><svg viewBox="0 0 100 100" style="width:120px;height:120px;flex:none"><circle cx="50" cy="50" r="42" stroke="#E6F7F0" stroke-width="12" fill="none"/><circle class="arc" data-v="64" cx="50" cy="50" r="42" stroke="#F5A524" stroke-width="12" fill="none" stroke-dasharray="264" stroke-dashoffset="264" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="60" text-anchor="middle" font-size="28" font-weight="900" fill="#0E2B24" font-family="Cairo" class="arct">0</text></svg><div style="flex:1"><div class="nm">دار الأمل</div><div class="row" style="flex-wrap:wrap;gap:8px;margin-top:6px"><span class="chip co">9 كم</span></div></div></div></div>
+      <div class="card sm" style="font-size:28px;text-align:center">الترتيب: الاحتياج · المسافة · القدرة على الاستقبال</div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 10 chef -->
+<section class="sc light" id="s10">
+  <div class="h" id="s10t" style="top:170px;font-size:72px"><span style="font-size:80px;color:#1F8A76">__ICON:chef-hat__</span> اسأل الشيف</div>
+  <div class="phone" id="s10p"><div class="scr"><div class="notch"></div>
+    <div class="pv">
+      <div class="ph">__ICON:chef-hat__ الشيف</div>
+      <div id="s10u" style="margin-right:auto;margin-left:0;width:fit-content;max-width:470px;background:linear-gradient(120deg,#156A5C,#1F8A76);color:#fff;border-radius:34px 34px 34px 8px;padding:22px 30px;font-size:36px;font-weight:700;margin-bottom:22px;margin-right:110px">عندي بيض وطماطم وجبنة… أعمل إيه؟</div>
+      <div id="s10dots" style="width:150px;background:#fff;border:2px solid var(--line);border-radius:34px;padding:20px;display:flex;gap:14px;justify-content:center;margin-bottom:20px"><span class="td" style="width:20px;height:20px;border-radius:50%;background:#8CD8C6"></span><span class="td" style="width:20px;height:20px;border-radius:50%;background:#8CD8C6"></span><span class="td" style="width:20px;height:20px;border-radius:50%;background:#8CD8C6"></span></div>
+      <div id="s10b" style="width:fit-content;background:#fff;border:2px solid var(--line);border-radius:34px 34px 8px 34px;padding:20px 30px;font-size:36px;font-weight:700;margin-bottom:22px">جرّب دول من اللي عندك:</div>
+      <div class="card rc row"><div style="width:130px;height:130px;border-radius:26px;background:#FFE2D1;display:grid;place-items:center;font-size:76px;color:#E5484D">__ICON:egg__</div><div style="flex:1"><div class="nm">شكشوكة</div><div class="row" style="gap:10px;margin-top:6px"><span class="chip cg">__ICON:timer__ 20 دقيقة</span><span class="chip cg">4 من 4 عندك</span></div></div></div>
+      <div class="card rc row"><div style="width:130px;height:130px;border-radius:26px;background:#FFF1C9;display:grid;place-items:center;font-size:76px;color:#C9772E">__ICON:egg-fried__</div><div style="flex:1"><div class="nm">عجة بالجبنة والطماطم</div><div class="row" style="gap:10px;margin-top:6px"><span class="chip cg">__ICON:timer__ 15 دقيقة</span></div></div></div>
+    </div>
+  </div></div>
+  <div class="side" id="s10s" style="left:30px;top:1560px">وصفات <span class="gr">بالعربي</span> من اللي عندك</div>
+</section>
+
+<!-- 11 charity -->
+<section class="sc light" id="s11">
+  <div class="h" id="s11t" style="top:170px;font-size:72px"><span style="font-size:80px;color:#FF8A3D">__ICON:heart-handshake__</span> الجمعية الخيرية</div>
+  <div class="phone" id="s11p"><div class="scr"><div class="notch"></div>
+    <div class="pv">
+      <div id="s11n" style="position:absolute;left:24px;right:24px;top:90px;background:#0E2B24;color:#fff;border-radius:34px;padding:22px 28px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:700;z-index:4;box-shadow:0 20px 40px rgba(0,0,0,.25)"><span style="font-size:52px;color:#FF8A3D">__ICON:bell__</span><div><div>عرض تبرع جديد</div><div style="font-size:26px;opacity:.7;font-weight:500">مطعم قريب منك عنده أكل زيادة</div></div></div>
+      <div id="s11card" class="card" style="margin-top:150px;padding:30px">
+        <div class="row"><span class="nm" style="font-size:42px">كشري + رز بالفراخ</span><span class="chip cg">92% تطابق</span></div>
+        <div class="row" style="margin-top:18px;gap:12px;flex-wrap:wrap"><span class="chip cg">__ICON:package__ 56 كجم</span><span class="chip co">__ICON:clock__ الاستلام خلال 6 ساعات</span></div>
+        <div class="btn" id="s11btn" style="margin-top:28px">__ICON:check__ موافق</div>
+      </div>
+      <div id="s11tl" class="card" style="padding:26px 30px">
+        <div class="st row" style="margin-bottom:16px"><span class="sdot" style="width:50px;height:50px;border-radius:50%;background:#E6F7F0;display:grid;place-items:center;color:#fff;font-size:30px">__ICON:check__</span><span style="font-size:32px;font-weight:700">العرض اتقبل</span></div>
+        <div class="st row" style="margin-bottom:16px"><span class="sdot" style="width:50px;height:50px;border-radius:50%;background:#E6F7F0;display:grid;place-items:center;color:#fff;font-size:30px">__ICON:check__</span><span style="font-size:32px;font-weight:700">السواق استلم</span></div>
+        <div class="st row" style="margin-bottom:16px"><span class="sdot" style="width:50px;height:50px;border-radius:50%;background:#E6F7F0;display:grid;place-items:center;color:#fff;font-size:30px">__ICON:check__</span><span style="font-size:32px;font-weight:700">في الطريق</span></div>
+        <div class="st row"><span class="sdot" style="width:50px;height:50px;border-radius:50%;background:#E6F7F0;display:grid;place-items:center;color:#fff;font-size:30px">__ICON:check__</span><span style="font-size:32px;font-weight:700">اتسلّم</span></div>
+      </div>
+    </div>
+  </div></div>
+  <div id="s11ok" class="abs" style="left:440px;top:1000px;width:200px;height:200px;border-radius:50%;background:#1F8A76;color:#fff;display:grid;place-items:center;font-size:120px;box-shadow:0 20px 60px rgba(31,138,118,.5)">__ICON:check__</div>
+</section>
+
+<!-- 12 driver -->
+<section class="sc light" id="s12">
+  <div class="h" id="s12t" style="top:170px;font-size:72px"><span style="font-size:80px;color:#4A8FD6">__ICON:truck__</span> السواق</div>
+  <div class="phone" id="s12p"><div class="scr"><div class="notch"></div>
+    <div class="pv" id="s12v1">
+      <div class="ph">__ICON:shield-check__ فحص السلامة</div>
+      <div class="card" style="padding:22px 26px"><div class="row"><span class="nm">مهمة توصيل</span><span class="chip co">خلال 6 ساعات</span></div><div class="sm" style="margin-top:8px">مطعم الشيف ← بنك الطعام · 4 كم</div></div>
+      <div class="card ck row"><span class="cbox" style="width:60px;height:60px;border-radius:18px;border:4px solid #BFE3D6;display:grid;place-items:center;font-size:40px;color:#fff;flex:none">__ICON:check__</span><span style="font-size:44px;color:#4A8FD6">__ICON:thermometer__</span><span class="nm">الحرارة 4°C</span></div>
+      <div class="card ck row"><span class="cbox" style="width:60px;height:60px;border-radius:18px;border:4px solid #BFE3D6;display:grid;place-items:center;font-size:40px;color:#fff;flex:none">__ICON:check__</span><span style="font-size:44px;color:#4A8FD6">__ICON:package__</span><span class="nm">التغليف سليم</span></div>
+      <div class="card ck row"><span class="cbox" style="width:60px;height:60px;border-radius:18px;border:4px solid #BFE3D6;display:grid;place-items:center;font-size:40px;color:#fff;flex:none">__ICON:check__</span><span style="font-size:44px;color:#4A8FD6">__ICON:leaf__</span><span class="nm">الأكل طازة</span></div>
+      <div class="btn" id="s12btn" style="background:#9AA8A4;margin-top:8px"><span id="s12lk">__ICON:lock__</span><span id="s12ul" style="display:none">__ICON:lock-open__</span> <span id="s12bt">الاستلام مقفول</span></div>
+    </div>
+    <div class="pv" id="s12v2">
+      <div class="ph">__ICON:map-pin__ في الطريق</div>
+      <div class="card" style="height:620px;padding:0;overflow:hidden;position:relative;background:#EAF4F0">
+        <svg viewBox="0 0 560 620" style="width:100%;height:100%">
+          <g stroke="#D3E6DF" stroke-width="26" fill="none"><path d="M0 120 H560"/><path d="M0 360 H560"/><path d="M150 0 V620"/><path d="M420 0 V620"/><path d="M0 540 H560"/></g>
+          <path id="s12path" d="M90 560 L150 540 L150 360 L420 360 L420 120 L480 90" stroke="#1F8A76" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="90" cy="560" r="20" fill="#FF8A3D"/><circle cx="480" cy="90" r="20" fill="#1F8A76"/>
+        </svg>
+        <div id="s12truck" class="abs" style="left:0;top:0;width:84px;height:84px;margin:-42px;border-radius:50%;background:#4A8FD6;color:#fff;display:grid;place-items:center;font-size:48px;box-shadow:0 8px 20px rgba(74,143,214,.5)">__ICON:truck__</div>
+      </div>
+      <div class="row" style="justify-content:space-between;gap:10px"><span class="chip cg dc">استلم</span><span class="chip co dc">في الطريق</span><span class="chip cg dc">اتسلّم</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 13 admin -->
+<section class="sc light" id="s13">
+  <div class="h" id="s13t" style="top:170px;font-size:72px"><span style="font-size:80px;color:#0E2B24">__ICON:layout-dashboard__</span> الأدمن</div>
+  <div class="h2" id="s13s" style="top:300px;font-size:46px;color:var(--mute)">لوحة تحكم في كل حاجة</div>
+  <div class="abs" id="s13d" style="left:60px;right:60px;top:410px;background:#fff;border-radius:46px;box-shadow:0 40px 90px rgba(14,43,36,.18);padding:36px;border:2px solid var(--line)">
+    <div class="ph" style="font-size:38px">__ICON:layout-dashboard__ نظرة عامة على المنصة</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+      <div class="card kp" style="margin:0"><div class="sm">كجم اتنقذ</div><div style="font-size:64px;font-weight:900;color:#1F8A76" class="lat"><span class="kn" data-v="1240">0</span></div></div>
+      <div class="card kp" style="margin:0"><div class="sm">كجم اتهدر</div><div style="font-size:64px;font-weight:900;color:#E5484D" class="lat"><span class="kn" data-v="310">0</span></div></div>
+      <div class="card kp" style="margin:0"><div class="sm">دقة النموذج</div><div style="font-size:64px;font-weight:900;color:#0E2B24" class="lat"><span class="kn" data-v="89">0</span>%</div></div>
+    </div>
+    <div class="card" style="margin-top:20px;padding:24px">
+      <div class="row" style="gap:24px;font-size:28px;font-weight:700;margin-bottom:10px"><span class="row" style="gap:8px"><span class="dot" style="background:#1F8A76"></span>اتنقذ</span><span class="row" style="gap:8px"><span class="dot" style="background:#E5484D"></span>اتهدر</span></div>
+      <svg viewBox="0 0 860 380" style="width:100%;height:380px">
+        <g stroke="#EDF5F2" stroke-width="2"><line x1="0" y1="90" x2="860" y2="90"/><line x1="0" y1="190" x2="860" y2="190"/><line x1="0" y1="290" x2="860" y2="290"/></g>
+        <path id="s13l1" d="M0 300 C90 280 150 260 220 230 S360 200 430 160 S580 120 650 100 S790 70 860 50" stroke="#1F8A76" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path id="s13l2" d="M0 120 C90 140 150 170 220 190 S360 230 430 250 S580 270 650 290 S790 300 860 310" stroke="#E5484D" stroke-width="10" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card row" id="s13v" style="margin:0"><span style="font-size:52px;color:#1F8A76">__ICON:shield-check__</span><span class="nm" style="font-size:34px">جمعية جديدة مستنية المراجعة</span><span class="chip cg" id="s13vb">اتوثّقت</span></div>
+  </div>
+  <div class="abs" id="s13a" style="left:90px;right:90px;top:1690px;background:#0E2B24;color:#fff;border-radius:36px;padding:28px 34px;display:flex;align-items:center;gap:20px;font-size:36px;font-weight:700;box-shadow:0 20px 50px rgba(0,0,0,.25)"><span style="font-size:60px;color:#FF8A3D">__ICON:triangle-alert__</span><div>تنبيه: هدر غير عادي في فرع<div style="font-size:28px;opacity:.7;font-weight:500">أعلى من المعتاد بكتير النهارده</div></div></div>
+</section>
+
+<!-- 14 impact -->
+<section class="sc brandbg" id="s14">
+  <div class="h" id="s14t" style="top:200px;font-size:80px">والنتيجة؟</div>
+  <div class="abs" id="s14a" style="left:0;right:0;top:400px;text-align:center">
+    <div class="big" style="font-size:240px"><span id="s14n">0.0</span>%</div>
+    <div class="cap" style="color:#D7F5EC">أكل أقل بيتعمل <b style="color:#fff">زيادة عن اللزوم</b></div>
+    <div style="font-size:30px;color:#A3EFD8;margin-top:8px">على بيانات طلبات حقيقية</div>
+  </div>
+  <div class="abs" id="s14b" style="left:90px;top:1040px;width:420px;text-align:center">
+    <svg viewBox="0 0 200 200" style="width:340px;height:340px"><circle cx="100" cy="100" r="84" stroke="rgba(255,255,255,.18)" stroke-width="22" fill="none"/><circle id="s14arc" cx="100" cy="100" r="84" stroke="#A3EFD8" stroke-width="22" fill="none" stroke-dasharray="528" stroke-dashoffset="528" stroke-linecap="round" transform="rotate(-90 100 100)"/><text x="100" y="118" text-anchor="middle" font-size="56" font-weight="900" fill="#fff" font-family="Cairo"><tspan id="s14r">0</tspan>%</text></svg>
+    <div style="font-size:36px;font-weight:700;margin-top:10px">دقة في معرفة الأصناف المعرّضة للهدر</div>
+  </div>
+  <div class="abs" id="s14c" style="left:570px;top:1040px;width:420px;text-align:center">
+    <div style="width:340px;height:340px;margin:0 auto;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:170px;color:#A3EFD8" id="s14leaf">__ICON:leaf__</div>
+    <div style="font-size:36px;font-weight:700;margin-top:10px">انبعاثات أقل مع كل وجبة بتتنقذ</div>
+  </div>
+</section>
+
+<!-- 15 outro -->
+<section class="sc light" id="s15">
+  <div class="abs" id="s15logo" style="left:365px;top:330px;width:350px;height:350px;border-radius:100px;background:#fff;box-shadow:0 40px 90px rgba(21,106,92,.25);display:grid;place-items:center"><img src="__LOGO__" style="width:280px"/></div>
+  <div class="abs" id="s15w" style="left:0;right:0;top:760px;text-align:center;font-size:140px;font-weight:900;color:var(--ink);direction:ltr;letter-spacing:-3px">Waste<span style="color:#1F8A76">2</span>Worth</div>
+  <div class="h" id="s15t" style="top:960px;font-size:96px"><span class="gr">من الهدر… لقيمة</span></div>
+  <div class="h2" id="s15s" style="top:1110px;font-size:50px">الأكل الزيادة عندك… ممكن يكون وجبة عند حد محتاجها</div>
+  <div class="abs" id="s15team" style="left:80px;right:80px;top:1380px;text-align:center;font-size:30px;color:var(--mute);line-height:1.8">
+    <div style="font-weight:900;color:var(--ink);font-size:34px;margin-bottom:6px">فريق العمل</div>
+    <div class="lat">Bsmala Mohamed · Shrook Alaa · Mariam Salah · Omnia Safwat</div>
+    <div class="lat">Shimaa Ahmed · Hassan Mahmoud · Alhussien Mahmoud · Ahmed Esmat</div>
+    <div style="margin-top:20px;font-size:28px">إشراف: د. تامر عبد اللطيف · الأكاديمية العربية · كلية الحاسبات وتكنولوجيا المعلومات</div>
+    <div class="lat" style="margin-top:26px;font-size:36px;font-weight:900;color:#1F8A76">2nsary.github.io/waste2worth</div>
+  </div>
+</section>
+
+<script>/*GSAP*/</script>
+<script>
+const DUR = window.DUR || [12,25,18,20,12,14,20,30,22,15,20,24,18,18,12];
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ICON = __ICONS__;
+// grids
+(() => {
+  const g = $('#s2grid'); g.innerHTML = Array.from({length: 96}, () => `<div class="m" style="width:56px;height:56px;border-radius:50%;border:6px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06)"></div>`).join('');
+  $('#s3grid').innerHTML = Array.from({length: 60}, () => `<div class="p" style="text-align:center">${ICON.user}</div>`).join('');
+  $('#s4ppl').innerHTML = Array.from({length: 10}, () => `<div class="p">${ICON.user}</div>`).join('');
+  $('#s8bars').innerHTML = [62, 70, 55, 58, 66, 92, 84].map((v, i) => `<div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%"><div class="bv lat" style="font-size:26px;font-weight:900;color:#0E2B24;margin-bottom:8px">${v}</div><div class="bar" style="width:100%;height:${v}%;border-radius:16px 16px 6px 6px;background:${i >= 5 ? 'linear-gradient(#FF8A3D,#F5A524)' : 'linear-gradient(#1F8A76,#8CD8C6)'}"></div></div>`).join('');
+  $('#s6spark').innerHTML = Array.from({length: 16}, (_, i) => `<div class="spk abs" style="width:22px;height:22px;border-radius:50%;background:${i % 2 ? '#8CD8C6' : '#FF8A3D'};left:-11px;top:-11px"></div>`).join('');
+  $('#s7flow').innerHTML = Array.from({length: 6}, () => `<circle r="16"/>`).join('');
+})();
+const counter = (tl, el, to, at, dur, dec = 0) => { const o = {v: 0}; tl.to(o, {v: to, duration: dur, ease: 'power2.out', onUpdate: () => el.textContent = o.v.toFixed(dec)}, at); };
+const words = (tl, sel, at, y = 60) => tl.from($$(sel + ' .w'), {opacity: 0, y, duration: .55, stagger: .12, ease: 'back.out(1.8)'}, at);
+const pop = (tl, el, at, d = .6) => tl.from(el, {scale: .3, opacity: 0, duration: d, ease: 'back.out(1.7)'}, at);
+const rise = (tl, el, at, y = 80, d = .6) => tl.from(el, {y, opacity: 0, duration: d, ease: 'power3.out'}, at);
+const out = (tl, el, at, y = -60) => tl.to(el, {y, opacity: 0, duration: .45, ease: 'power2.in'}, at);
+const press = (tl, btn, rip, at) => { tl.to(btn, {scale: .93, duration: .12}, at).to(btn, {scale: 1, duration: .25, ease: 'back.out(3)'}, at + .12); if (rip) tl.fromTo(rip, {scale: 0, opacity: .8}, {scale: 22, opacity: 0, duration: .7, ease: 'power2.out'}, at); };
+const swap = (tl, a, b, at) => { tl.to(a, {xPercent: 100, opacity: 0, duration: .5, ease: 'power2.in'}, at); tl.fromTo(b, {xPercent: -100, opacity: 0}, {xPercent: 0, opacity: 1, duration: .6, ease: 'power3.out'}, at + .3); };
+const drift = (tl, el, D, s = 1.06) => tl.fromTo(el, {scale: 1}, {scale: s, duration: D, ease: 'none'}, 0);
+
+const S = [];
+// 01
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s1b', {opacity: 1}); gsap.set('#s1bin', {y: 500, opacity: 0});
+  pop(tl, '#s1plate', 0, .9); words(tl, '#s1a', .5);
+  const t1 = .32 * D, t2 = .62 * D;
+  tl.to('#s1ring', {strokeDashoffset: 0, duration: t2 - t1, ease: 'none'}, t1);
+  const o = {m: 0}; tl.to(o, {m: 60, duration: t2 - t1, ease: 'none', onUpdate: () => { const m = Math.round(o.m); $('#s1time').textContent = `00:${String(m).padStart(2, '0')}`; }}, t1);
+  rise(tl, '#s1clock', t1 - .3, 40);
+  tl.to('#s1dish', {filter: 'saturate(.35) brightness(.8)', duration: t2 - t1}, t1);
+  out(tl, '#s1a', t2 - .2); tl.from($$('#s1b .w'), {opacity: 0, y: 60, duration: .5, stagger: .1, ease: 'back.out(1.8)'}, t2 + .1);
+  out(tl, '#s1clock', t2, 30);
+  tl.to('#s1bin', {y: 0, opacity: 1, duration: .6, ease: 'back.out(1.4)'}, t2);
+  tl.to('#s1ring', {opacity: 0, duration: .3}, t2);
+  tl.to('#s1plate', {rotation: 35, y: 560, scale: .45, duration: 1.0, ease: 'power2.in'}, t2 + .6);
+  tl.to($$('#s1dish .food'), {y: i => 200 + i * 60, x: i => (i % 2 ? 1 : -1) * 120, rotation: i => (i % 2 ? 60 : -60), opacity: 0, duration: 1.1, stagger: .06, ease: 'power2.in'}, t2 + .7);
+  tl.to('#s1plate', {opacity: 0, duration: .2}, t2 + 1.5);
+  tl.to('#s1bin', {rotation: 6, duration: .08, yoyo: true, repeat: 5, transformOrigin: '50% 100%'}, t2 + 1.55);
+  tl.to('#s1', {backgroundColor: '#1a0f0a', duration: 1}, t2 + 1.6);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 02
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set(['#s2b', '#s2c'], {opacity: 0});
+  rise(tl, '#s2a .tag', .1, 40); pop(tl, '#s2a .big', .4, .7); counter(tl, $('#s2n'), 1.05, .5, 2.2, 2); rise(tl, $$('#s2a > div').slice(2), 1.2, 40);
+  const a = .36 * D, b = .68 * D;
+  out(tl, '#s2a', a - .5, -120);
+  tl.to('#s2b', {opacity: 1, duration: .3}, a); pop(tl, '#s2b svg', a, .8);
+  tl.from('#s2slice', {scale: 0, transformOrigin: '0 0', duration: .7, ease: 'back.out(2)'}, a + .5);
+  tl.to('#s2slice', {x: -40, y: -40, duration: .6, ease: 'power2.out'}, a + 1.3);
+  rise(tl, $$('#s2b > div'), a + .8, 40);
+  out(tl, '#s2b', b - .5, -120);
+  tl.to('#s2c', {opacity: 1, duration: .3}, b);
+  rise(tl, '#s2c .cap', b, 30);
+  tl.to($$('#s2grid .m'), {backgroundColor: '#FF8A3D', borderColor: '#FF8A3D', duration: .2, stagger: {each: .025, from: 'start'}}, b + .3);
+  tl.from($$('#s2grid .m'), {scale: 0, duration: .3, stagger: .01, ease: 'back.out(2)'}, b);
+  pop(tl, $$('#s2c > div').slice(2), b + 1.6);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 03
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set(['#s3b', '#s3c'], {opacity: 0});
+  tl.from($$('#s3grid .p'), {opacity: 0, scale: .4, duration: .4, stagger: {each: .02, from: 'center', grid: [6, 10]}}, 0);
+  rise(tl, '#s3a .tag', .3, 40); pop(tl, '#s3a .big', .6); counter(tl, $('#s3n'), 783, .7, 2.4);
+  rise(tl, $$('#s3a > div').slice(2), 1.4, 40);
+  const a = .55 * D;
+  out(tl, '#s3a', a - .4, -80); tl.to('#s3grid', {opacity: .3, duration: .6}, a - .4);
+  tl.to('#s3b', {opacity: 1, duration: .2}, a);
+  pop(tl, '#s3food', a); pop(tl, '#s3ppl', a + .25);
+  tl.from('#s3line', {attr: {x2: 0}, duration: .6}, a + .6);
+  pop(tl, '#s3x', a + 1.3); tl.to('#s3x', {rotation: 180, duration: .5}, a + 1.3);
+  tl.to('#s3c', {opacity: 1, duration: .1}, a + 1.6); rise(tl, '#s3c', a + 1.6, 50);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 04
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s4b', {opacity: 0});
+  rise(tl, '#s4a', 0, 40);
+  tl.from($$('#s4ppl .p'), {scale: 0, opacity: 0, duration: .4, stagger: .07, ease: 'back.out(2)'}, .4);
+  tl.to($$('#s4ppl .p').slice(0, 7), {color: '#FF8A3D', duration: .25, stagger: .2}, 1.6);
+  tl.to('#s4b', {opacity: 1, duration: .2}, 1.6); counter(tl, $('#s4n'), 70, 1.6, 1.6);
+  const a = .5 * D;
+  tl.from($$('#s4c .rs'), {x: 600, opacity: 0, duration: .6, stagger: .35 * D / 3 > 1.6 ? 1.6 : .35 * D / 3, ease: 'power3.out'}, a);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 05
+S.push(D => { const tl = gsap.timeline({paused: true});
+  rise(tl, '#s5b', 0, 40); pop(tl, '#s5globe', .2, .9);
+  tl.to('#s5heat', {opacity: .55, duration: D * .6, ease: 'none'}, 1);
+  tl.fromTo('#s5glow', {scale: .6, opacity: .3}, {scale: 1.15, opacity: 1, duration: D * .6, ease: 'none'}, 1);
+  tl.to('#s5glow', {scale: '+=.06', duration: .5, yoyo: true, repeat: Math.max(1, Math.floor(D)), ease: 'sine.inOut'}, 1);
+  rise(tl, '#s5th', .6, 60); tl.to('#s5thv', {height: '92%', duration: D * .6, ease: 'power1.in'}, 1);
+  rise(tl, '#s5a', 1.6, 50); counter(tl, $('#s5n'), 10, 2, 1.4);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 06
+S.push(D => { const tl = gsap.timeline({paused: true});
+  tl.to('#s6wipe', {width: 4200, height: 4200, marginLeft: -2100, marginTop: -2100, duration: 1.1, ease: 'power3.inOut'}, .1);
+  tl.set('#s6dark', {opacity: 0}, 1.2);
+  tl.from('#s6logo', {scale: 0, rotation: -25, duration: 1, ease: 'back.out(1.6)'}, .8);
+  tl.from('#s6ring', {scale: .4, opacity: 0, duration: .8}, 1.1); tl.to('#s6ring', {rotation: 120, duration: D, ease: 'none'}, 1.1);
+  tl.fromTo($$('#s6spark .spk'), {x: 0, y: 0, opacity: 1, scale: 1}, {x: i => Math.cos(i / 16 * 6.283) * 430, y: i => Math.sin(i / 16 * 6.283) * 430, opacity: 0, scale: .3, duration: 1.2, ease: 'power3.out'}, 1.4);
+  rise(tl, '#s6word', 1.7, 60, .7); rise(tl, '#s6tag', 2.6, 40);
+  tl.to('#s6logo', {y: -14, duration: 1.4, yoyo: true, repeat: Math.max(1, Math.floor(D / 1.4)), ease: 'sine.inOut'}, 2);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 07
+S.push(D => { const tl = gsap.timeline({paused: true});
+  rise(tl, '#s7t', 0, 40); pop(tl, '#s7c', .3, .8);
+  tl.from($$('#s7lines line'), {attr: {x2: 540, y2: 1000}, duration: .6, stagger: .25}, .7);
+  const roles = $$('#s7 .role'), step = Math.min(3.3, (D * .6) / 4);
+  roles.forEach((r, i) => pop(tl, r, 2.2 + i * step, .7));
+  const path = [[260, 700], [540, 1000], [820, 700], [540, 1000], [260, 1340], [540, 1000], [820, 1340]];
+  $$('#s7flow circle').forEach((c, i) => { const t0 = 2.2 + 3 * step + .8 + i * .35; gsap.set(c, {attr: {cx: 260, cy: 700}, opacity: 0});
+    tl.set(c, {opacity: 1}, t0); tl.to(c, {keyframes: [{attr: {cx: 540, cy: 1000}}, {attr: {cx: 820, cy: 700}}], duration: 2.2, ease: 'none', repeat: 3, repeatDelay: .2}, t0); });
+  rise(tl, '#s7b', 2.2 + 3 * step + 1.6, 40);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 08
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s8v2', {opacity: 0});
+  rise(tl, '#s8t', 0, 40); rise(tl, '#s8s', .2, 30);
+  tl.from('#s8p', {y: 1200, duration: 1, ease: 'power3.out'}, .2);
+  tl.from($$('#s8v1 .inv'), {x: -500, opacity: 0, duration: .5, stagger: .2, ease: 'power3.out'}, 1);
+  const l = .3 * D; ['#s8l1', '#s8l2', '#s8l3'].forEach((s, i) => pop(tl, s, l + i * .5));
+  const ai = .56 * D; pop(tl, '#s8ai', ai);
+  tl.from($$('#s8v1 .ai'), {scale: 0, opacity: 0, duration: .5, stagger: .3, ease: 'back.out(2.5)'}, ai + .3);
+  tl.to($$('#s8v1 .ai'), {scale: 1.08, duration: .4, yoyo: true, repeat: 3}, ai + 1.4);
+  const sw = .7 * D; out(tl, ['#s8l1', '#s8l2', '#s8l3'], sw - .3, 0);
+  tl.to('#s8s', {opacity: 0, duration: .3}, sw - .3);
+  swap(tl, '#s8v1', '#s8v2', sw);
+  tl.from($$('#s8bars .bar'), {height: 0, duration: .7, stagger: .12, ease: 'power3.out'}, sw + .7);
+  tl.from($$('#s8bars .bv'), {opacity: 0, y: 20, duration: .3, stagger: .12}, sw + 1.1);
+  rise(tl, '#s8v2 .card.row', sw + 2, 40);
+  tl.to('#s8ai', {opacity: 0, duration: .3}, sw);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 09
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s9v2', {opacity: 0});
+  rise(tl, '#s9t', 0, 40); tl.from('#s9p', {y: 1200, duration: .9, ease: 'power3.out'}, .1);
+  tl.from('#s9stamp', {scale: 3, rotation: -40, opacity: 0, duration: .5, ease: 'power4.in'}, 3.2);
+  tl.to('#s9p', {x: 10, duration: .05, yoyo: true, repeat: 5}, 3.7);
+  rise(tl, $$('#s9v1 .card')[1], 4.2, 30); rise(tl, '#s9btn', 4.6, 30);
+  const p = .47 * D; press(tl, '#s9btn', '#s9rip', p);
+  swap(tl, '#s9v1', '#s9v2', p + .5);
+  tl.from($$('#s9v2 .ch'), {x: -500, opacity: 0, duration: .5, stagger: .25, ease: 'power3.out'}, p + 1);
+  $$('#s9v2 .arc').forEach((c, i) => { const v = +c.dataset.v; tl.to(c, {strokeDashoffset: 264 * (1 - v / 100), duration: 1, ease: 'power2.out'}, p + 1.3 + i * .25); counter(tl, $$('#s9v2 .arct')[i], v, p + 1.3 + i * .25, 1); });
+  tl.from($$('#s9v2 .ch .chip'), {scale: 0, duration: .35, stagger: .15, ease: 'back.out(2)'}, p + 2.4);
+  rise(tl, $$('#s9v2 .card').at(-1), p + 3.4, 30);
+  tl.to($$('#s9v2 .ch')[0], {scale: 1.04, boxShadow: '0 0 0 6px #1F8A76', duration: .4}, p + 4.2);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 10
+S.push(D => { const tl = gsap.timeline({paused: true});
+  rise(tl, '#s10t', 0, 40); tl.from('#s10p', {y: 1200, duration: .9, ease: 'power3.out'}, .1);
+  tl.from('#s10u', {scale: 0, transformOrigin: '0% 100%', duration: .5, ease: 'back.out(2)'}, 1.1);
+  tl.from('#s10dots', {opacity: 0, duration: .2}, 1.8);
+  tl.to($$('#s10dots .td'), {y: -14, duration: .25, stagger: .1, yoyo: true, repeat: 5, ease: 'sine.inOut'}, 1.8);
+  tl.to('#s10dots', {opacity: 0, height: 0, padding: 0, marginBottom: 0, duration: .3}, 3.4);
+  tl.from('#s10b', {scale: 0, transformOrigin: '100% 100%', duration: .5, ease: 'back.out(2)'}, 3.6);
+  tl.from($$('#s10 .rc'), {y: 200, opacity: 0, duration: .6, stagger: .35, ease: 'power3.out'}, 4.1);
+  pop(tl, '#s10s', 5.2);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 11
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s11ok', {scale: 0, opacity: 0});
+  rise(tl, '#s11t', 0, 40); tl.from('#s11p', {y: 1200, duration: .9, ease: 'power3.out'}, .1);
+  tl.from('#s11n', {y: -300, duration: .6, ease: 'back.out(1.6)'}, 1.1);
+  tl.to('#s11n', {rotation: 2, duration: .07, yoyo: true, repeat: 5}, 1.7);
+  tl.from('#s11card', {y: 120, opacity: 0, duration: .6, ease: 'power3.out'}, 1.6);
+  tl.from($$('#s11card .chip'), {scale: 0, duration: .35, stagger: .2, ease: 'back.out(2)'}, 2.1);
+  const p = .64 * D; press(tl, '#s11btn', null, p);
+  tl.to('#s11ok', {scale: 1, opacity: 1, duration: .5, ease: 'back.out(2.2)'}, p + .15);
+  tl.to('#s11ok', {scale: 0, opacity: 0, duration: .35, ease: 'power2.in'}, p + 1.2);
+  tl.to('#s11n', {y: -300, opacity: 0, duration: .4}, p + .2);
+  tl.from('#s11tl', {opacity: 0, y: 80, duration: .5}, p + .6);
+  const st = $$('#s11tl .sdot'), step = Math.min(1.4, (D - p - 2) / 4);
+  st.forEach((d, i) => { tl.to(d, {backgroundColor: '#1F8A76', duration: .3}, p + 1.2 + i * step); tl.from(d, {scale: .6, duration: .4, ease: 'back.out(3)', immediateRender: false}, p + 1.2 + i * step); });
+  tl.to({}, {duration: D}, 0); return tl; });
+// 12
+S.push(D => { const tl = gsap.timeline({paused: true});
+  gsap.set('#s12v2', {opacity: 0});
+  rise(tl, '#s12t', 0, 40); tl.from('#s12p', {y: 1200, duration: .9, ease: 'power3.out'}, .1);
+  tl.from($$('#s12v1 .card'), {x: -500, opacity: 0, duration: .5, stagger: .2, ease: 'power3.out'}, 1);
+  tl.from('#s12btn', {opacity: 0, y: 40, duration: .4}, 1.9);
+  tl.to('#s12lk', {rotation: 12, duration: .07, yoyo: true, repeat: 7}, 2.4);
+  const c = .44 * D, gap = Math.min(1.2, .12 * D / 3 + .5);
+  tl.to('#s12lk', {rotation: -12, duration: .07, yoyo: true, repeat: 7}, .6 * D);
+  $$('#s12v1 .cbox').forEach((b, i) => { tl.to(b, {backgroundColor: '#1F8A76', borderColor: '#1F8A76', duration: .2}, c + i * gap); tl.from(b, {scale: .6, duration: .4, ease: 'back.out(3)', immediateRender: false}, c + i * gap); });
+  const u = Math.max(c + 3 * gap + .3, .72 * D);
+  tl.set('#s12lk', {display: 'none'}, u); tl.set('#s12ul', {display: 'inline'}, u); tl.call(() => { $('#s12bt').textContent = 'استلم الأكل'; }, null, u);
+  tl.to('#s12btn', {backgroundColor: '#1F8A76', duration: .3}, u); tl.to('#s12btn', {background: 'linear-gradient(120deg,#156A5C,#1F8A76)', duration: .3}, u);
+  tl.from('#s12btn', {scale: 1.1, duration: .5, ease: 'elastic.out(1,.4)', immediateRender: false}, u);
+  press(tl, '#s12btn', null, u + 1);
+  const m = u + 1.1; swap(tl, '#s12v1', '#s12v2', m);
+  const path = $('#s12path'), L = path.getTotalLength();
+  gsap.set(path, {strokeDasharray: L, strokeDashoffset: L});
+  const travel = Math.max(2.5, D - m - 1.8);
+  tl.to(path, {strokeDashoffset: 0, duration: travel, ease: 'none'}, m + .8);
+  const tr = {p: 0}; const place = () => { const pt = path.getPointAtLength(tr.p * L); const box = path.ownerSVGElement.getBoundingClientRect(), vb = path.ownerSVGElement.viewBox.baseVal; gsap.set('#s12truck', {x: pt.x * box.width / vb.width, y: pt.y * box.height / vb.height}); };
+  tl.to(tr, {p: 1, duration: travel, ease: 'none', onUpdate: place, onStart: place}, m + .8);
+  const ch = $$('#s12v2 .dc'); gsap.set(ch, {opacity: .25});
+  tl.to(ch[0], {opacity: 1, duration: .3}, m + .8); tl.to(ch[1], {opacity: 1, duration: .3}, m + .8 + travel * .4); tl.to(ch[2], {opacity: 1, scale: 1.12, duration: .4, ease: 'back.out(3)'}, m + .8 + travel);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 13
+S.push(D => { const tl = gsap.timeline({paused: true});
+  rise(tl, '#s13t', 0, 40); rise(tl, '#s13s', .2, 30);
+  tl.from('#s13d', {y: 200, opacity: 0, duration: .8, ease: 'power3.out'}, .4);
+  tl.from($$('#s13 .kp'), {y: 60, opacity: 0, duration: .5, stagger: .2}, 1);
+  $$('#s13 .kn').forEach((k, i) => counter(tl, k, +k.dataset.v, 1.2 + i * .2, 1.6));
+  ['#s13l1', '#s13l2'].forEach((s, i) => { const p = $(s), L = p.getTotalLength(); gsap.set(p, {strokeDasharray: L, strokeDashoffset: L}); tl.to(p, {strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut'}, 2 + i * .3); });
+  const a = .5 * D; tl.from('#s13a', {y: 300, opacity: 0, duration: .6, ease: 'back.out(1.4)'}, a);
+  tl.to('#s13a', {x: 12, duration: .06, yoyo: true, repeat: 5}, a + .6);
+  const v = .72 * D; tl.from('#s13v', {opacity: 0, x: -300, duration: .5}, v - .8);
+  tl.from('#s13vb', {scale: 0, duration: .5, ease: 'back.out(3)'}, v);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 14
+S.push(D => { const tl = gsap.timeline({paused: true});
+  rise(tl, '#s14t', 0, 40); pop(tl, '#s14a .big', .4, .7); counter(tl, $('#s14n'), 32.6, .5, 2.2, 1); rise(tl, $$('#s14a > div').slice(1), 1.4, 30);
+  const b = .26 * D; rise(tl, '#s14b', b, 80); tl.to('#s14arc', {strokeDashoffset: 528 * (1 - .894), duration: 1.6, ease: 'power2.out'}, b + .3); counter(tl, $('#s14r'), 89, b + .3, 1.6);
+  const c = .58 * D; rise(tl, '#s14c', c, 80); tl.from('#s14leaf', {rotation: -40, scale: .5, duration: .9, ease: 'back.out(2)'}, c + .2);
+  tl.to('#s14leaf', {rotation: 8, duration: 1.2, yoyo: true, repeat: 4, ease: 'sine.inOut'}, c + 1.1);
+  tl.to({}, {duration: D}, 0); return tl; });
+// 15
+S.push(D => { const tl = gsap.timeline({paused: true});
+  tl.from('#s15logo', {scale: 0, rotation: -20, duration: .9, ease: 'back.out(1.6)'}, 0);
+  rise(tl, '#s15w', .5, 50, .7); rise(tl, '#s15t', 1.2, 40); rise(tl, '#s15s', 2.2, 30); rise(tl, '#s15team', .55 * D, 40);
+  tl.to('#s15logo', {y: -14, duration: 1.4, yoyo: true, repeat: Math.max(1, Math.floor(D / 1.4)), ease: 'sine.inOut'}, 1);
+  tl.to('body', {}, 0);
+  tl.fromTo('#s15', {opacity: 1}, {opacity: 0, duration: .8}, D - .8);
+  tl.to({}, {duration: D}, 0); return tl; });
+
+const built = {};
+window.renderAt = (i, t) => {
+  $$('.sc').forEach((s, k) => s.style.visibility = k === i ? 'visible' : 'hidden');
+  if (!built[i]) built[i] = S[i](DUR[i]);
+  built[i].seek(Math.min(t, DUR[i]), false);
+};
+window.ready = true;
+</script>
+</body></html>

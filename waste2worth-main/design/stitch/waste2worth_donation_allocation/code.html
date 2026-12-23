@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="donations_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#071f1d", "outline-variant": "#bccac2", "tertiary-container": "#b7584b", "on-background": "#071f1d", "on-primary-fixed-variant": "#00513e", "outline": "#DCE6E2", "tertiary-fixed": "#ffdad5", "on-tertiary-fixed": "#400101", "primary-fixed": "#85f7d1", "inverse-primary": "#68dab6", "tertiary-fixed-dim": "#ffb4a9", "on-tertiary-fixed-variant": "#7c2c23", "surface-bright": "#e5fffb", "secondary-fixed-dim": "#87d6bd", "surface-dim": "#E5EBE8", "primary-container": "#008467", "secondary": "#116b57", "primary-fixed-dim": "#68dab6", "secondary-container": "#a0efd6", "surface-container": "#d9f3ef", "primary": "#006951", "on-secondary-fixed-variant": "#005140", "background": "#e5fffb", "on-primary-fixed": "#002117", "surface": "#F5F8F5", "on-secondary-container": "#196f5b", "on-surface-variant": "#3d4944", "error-container": "#ffdad6", "surface-container-high": "#F0F5F2", "on-secondary": "#ffffff", "inverse-on-surface": "#dcf6f2", "error": "#DC2626", "on-error-container": "#93000a", "on-primary": "#ffffff", "on-tertiary": "#ffffff", "surface-variant": "#cee8e4", "on-primary-container": "#f5fff8", "surface-container-low": "#dff9f5", "tertiary": "#984135", "surface-tint": "#006c53", "on-tertiary-container": "#fffbff", "secondary-fixed": "#a3f2d8", "surface-container-highest": "#cee8e4", "on-secondary-fixed": "#002018", "surface-container-lowest": "#ffffff", "on-error": "#ffffff", "inverse-surface": "#1e3432" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "margin": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem" }, "fontFamily": { "headline-md": ["Epilogue"], "body-sm": ["Epilogue"], "label-sm": ["Epilogue"], "label-md": ["Epilogue"], "body-lg": ["Epilogue"], "title-lg": ["Epilogue"], "body-md": ["Epilogue"], "title-md": ["Epilogue"], "headline-lg": ["Epilogue"], "headline-sm": ["Epilogue"], "label-lg": ["Epilogue"] }, "fontSize": { "headline-md": ["22px", { "lineHeight": "28px", "fontWeight": "700" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "fontWeight": "600" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }], "title-lg": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "22px", "fontWeight": "600" }], "headline-lg": ["28px", { "lineHeight": "36px", "fontWeight": "700" }], "headline-sm": ["20px", { "lineHeight": "26px", "fontWeight": "700" }], "label-lg": ["14px", { "lineHeight": "20px", "fontWeight": "600" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface text-on-surface antialiased min-h-screen flex flex-col font-body-md text-body-md"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-margin flex items-center justify-between"><div class="flex items-center gap-space-xs"><button aria-label="Go Back" class="w-11 h-11 -ml-space-xs flex items-center justify-center rounded-full text-on-surface hover:bg-surface-variant/40 transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-2xl">arrow_back_ios_new</span></button><h1 class="font-title-md text-title-md text-on-surface tracking-tight font-semibold">Donation Allocation</h1></div><div class="flex items-center gap-space-xs"><button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-variant/40 transition-colors"><span class="material-symbols-outlined text-2xl">notifications</span></button><button aria-label="User Profile" class="w-11 h-11 flex items-center justify-center rounded-full"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAZRJ3H9XycIaslNAIR33ngpNW7LCj1n_op3ntQmZPNU8Vs-3hnKJvq4npiKxRMnNDJi0pWwm5Qt3expXE9CY59iKK9yB9uwPq3YbOpOWYyIw8jGGzDjMXHM12C3zK0RWxpDTy0F1VJym9bx6wFC1zg-fC2xU-jJ-XILh-U0oqdiMpKjZWbY2OOkX95EkPWC47gjlgqXWaPrqqthmirVXRoGmnP730oiS7QtAMz3ufPC3Fz2fl2DIB3cw"/></button></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-margin pb-6 gap-y-4">
+<!-- Subtitle & Contextual Header Note -->
+<div class="flex items-center justify-between pt-1">
+<div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Step 3 of 4</span>
+<p class="font-headline-sm text-headline-sm text-on-surface tracking-tight mt-0.5">Assign Food Quantities</p>
+</div>
+<div class="h-9 w-9 rounded-full bg-surface-container-high flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-xl">share_location</span>
+</div>
+</div>
+<!-- 1. Donation Summary Bar (Compact Pill Style) -->
+<div class="w-full bg-surface-container-lowest rounded-DEFAULT p-3.5 shadow-[0_4px_20px_rgba(16,39,37,0.04)] flex items-center justify-between">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-xl">eco</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface font-semibold truncate">Fresh Vegetables</span>
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container/40 text-secondary">#DON-2026-090</span>
+</div>
+<div class="flex items-center gap-2 mt-0.5 text-on-surface-variant font-body-sm text-body-sm">
+<span>Total: <strong class="font-semibold text-on-surface">45 kg</strong></span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-tertiary">schedule</span>
+<span>Expires 30 Mar</span>
+</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline-variant text-lg shrink-0">inventory_2</span>
+</div>
+<!-- 2. Allocation Summary Card & Live Progress -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-4 shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">pie_chart</span>
+<span class="font-title-md text-title-md text-on-surface">Distribution Progress</span>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container text-primary font-semibold flex items-center gap-1" id="allocation-badge">
+<span class="material-symbols-outlined text-sm">check_circle</span>
+<span>Fully Allocated</span>
+</span>
+</div>
+<!-- Mini Metric Cards (3-column balance) -->
+<div class="grid grid-cols-3 gap-2">
+<div class="bg-surface-container-high/60 rounded-DEFAULT p-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Total</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5">45 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">kg</span></span>
+</div>
+<div class="bg-surface-container rounded-DEFAULT p-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-primary font-medium">Allocated</span>
+<span class="font-headline-sm text-headline-sm text-primary font-bold mt-0.5" id="metric-allocated">45 <span class="font-label-sm text-label-sm font-normal text-primary">kg</span></span>
+</div>
+<div class="bg-surface-container-high/60 rounded-DEFAULT p-2.5 flex flex-col items-center justify-center text-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Remaining</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold mt-0.5" id="metric-remaining">0 <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">kg</span></span>
+</div>
+</div>
+<!-- Live Meter Bar -->
+<div class="w-full flex flex-col gap-1.5 pt-1">
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden flex">
+<div class="h-full bg-primary transition-all duration-300" id="bar-al-amal" style="width: 66.6%;"></div>
+<div class="h-full bg-primary-container transition-all duration-300" id="bar-resala" style="width: 33.4%;"></div>
+</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-on-surface-variant px-0.5">
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span>Al-Amal (30kg)</span>
+</span>
+<span class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>Resala Hope (15kg)</span>
+</span>
+</div>
+</div>
+<!-- Validation / Feedback message -->
+<div class="bg-surface-container-high/70 rounded-DEFAULT px-3 py-2 flex items-center gap-2 text-on-surface" id="validation-notice">
+<span class="material-symbols-outlined text-primary text-base shrink-0">verified</span>
+<span class="font-body-sm text-body-sm">100% of donation quantity allocated. Perfect match with zero overflow.</span>
+</div>
+</div>
+<!-- 3. Selected Charities Allocation Cards -->
+<div class="flex flex-col gap-y-3">
+<div class="flex items-center justify-between px-1">
+<span class="font-title-md text-title-md text-on-surface">Assigned Recipients (2)</span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Priority Routing</span>
+</div>
+<!-- Charity 1: Al-Amal Food Rescue Bank -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-4 shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-3 transition-all duration-200" id="card-charity-1">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-surface-container flex items-center justify-center text-primary font-semibold shrink-0">
+<span class="material-symbols-outlined text-2xl">food_bank</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Al-Amal Food Rescue Bank</h3>
+<div class="flex items-center gap-2 mt-1 flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs text-primary">near_me</span>
+<span>Downtown Cairo (2.4 km)</span>
+</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-secondary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">ac_unit</span>
+<span>Chilled Units Ready</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Need Badge & Info -->
+<div class="flex items-center justify-between bg-surface-container-high/40 rounded-DEFAULT px-3 py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stated intake capacity</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Max 30 kg batch intake</span>
+</div>
+<!-- Quantity Stepper & Status Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span id="status-1">30 kg assigned</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high/60 rounded-full p-1 shadow-inner">
+<button aria-label="Decrease quantity for Al-Amal" class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-container transition-colors active:scale-95 shadow-sm" onclick="updateAllocation('val-1', -5)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<div class="w-12 text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="val-1">30</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-0.5">kg</span>
+</div>
+<button aria-label="Increase quantity for Al-Amal" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors active:scale-95 shadow-sm" onclick="updateAllocation('val-1', 5)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Charity 2: Resala Hope Shelter Kitchen -->
+<div class="w-full bg-surface-container-lowest rounded-lg p-4 shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-3 transition-all duration-200" id="card-charity-2">
+<div class="flex items-start justify-between gap-2">
+<div class="flex items-center gap-3">
+<div class="w-11 h-11 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary font-semibold shrink-0">
+<span class="material-symbols-outlined text-2xl">soup_kitchen</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface font-semibold leading-tight">Resala Hope Shelter Kitchen</h3>
+<div class="flex items-center gap-2 mt-1 flex-wrap text-on-surface-variant font-body-sm text-body-sm">
+<span class="flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs text-primary">near_me</span>
+<span>Nasr City (5.1 km)</span>
+</span>
+<span class="inline-block w-1 h-1 rounded-full bg-outline-variant"></span>
+<span class="text-secondary font-medium flex items-center gap-0.5">
+<span class="material-symbols-outlined text-xs">local_fire_department</span>
+<span>Immediate Prep</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Need Badge & Info -->
+<div class="flex items-center justify-between bg-surface-container-high/40 rounded-DEFAULT px-3 py-1.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant">Stated intake capacity</span>
+<span class="font-label-sm text-label-sm text-on-surface font-semibold">Can intake 15–20 kg</span>
+</div>
+<!-- Quantity Stepper & Status Bar -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-base">check_circle</span>
+<span id="status-2">15 kg assigned</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-high/60 rounded-full p-1 shadow-inner">
+<button aria-label="Decrease quantity for Resala Hope" class="w-9 h-9 rounded-full bg-surface-container-lowest text-on-surface flex items-center justify-center hover:bg-surface-container transition-colors active:scale-95 shadow-sm" onclick="updateAllocation('val-2', -5)" type="button">
+<span class="material-symbols-outlined text-lg">remove</span>
+</button>
+<div class="w-12 text-center">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold" id="val-2">15</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant ml-0.5">kg</span>
+</div>
+<button aria-label="Increase quantity for Resala Hope" class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center hover:bg-primary-container transition-colors active:scale-95 shadow-sm" onclick="updateAllocation('val-2', 5)" type="button">
+<span class="material-symbols-outlined text-lg">add</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- 4. Confirmation & Actions Section -->
+<div class="flex flex-col gap-y-3 pt-2">
+<!-- Info banner -->
+<div class="bg-surface-container/60 rounded-DEFAULT p-3.5 flex items-start gap-3 text-on-surface">
+<span class="material-symbols-outlined text-primary text-xl shrink-0 mt-0.5">sync</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Both charities will receive dispatch alerts and pickup slots once you confirm. Drivers follow scheduled arrival windows.
+      </p>
+</div>
+<!-- Main Action Button -->
+<button class="w-full h-[52px] rounded-full bg-primary text-on-primary font-title-md text-title-md font-semibold flex items-center justify-center gap-2 shadow-[0_4px_14px_rgba(21,155,122,0.25)] hover:bg-primary-container active:scale-[0.99] transition-all" id="confirm-btn" type="button">
+<span>Confirm Allocation</span>
+<span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+<!-- Secondary action -->
+<button class="w-full py-2.5 text-center font-label-lg text-label-lg text-on-surface-variant hover:text-primary transition-colors" type="button">
+      Adjust Charities
+    </button>
+</div>
+</div>
+<script>
+  function updateAllocation(id, delta) {
+    const el = document.getElementById(id);
+    if (!el) return;
+
+    let current = parseInt(el.textContent, 10) || 0;
+    let next = current + delta;
+    if (next < 0) next = 0;
+    if (next > 45) next = 45;
+
+    el.textContent = next;
+
+    // Recalculate totals
+    const v1 = parseInt(document.getElementById('val-1').textContent, 10) || 0;
+    const v2 = parseInt(document.getElementById('val-2').textContent, 10) || 0;
+    const allocated = v1 + v2;
+    const total = 45;
+    const remaining = total - allocated;
+
+    document.getElementById('status-1').textContent = v1 + " kg assigned";
+    document.getElementById('status-2').textContent = v2 + " kg assigned";
+
+    const allocMetric = document.getElementById('metric-allocated');
+    const remMetric = document.getElementById('metric-remaining');
+    allocMetric.innerHTML = allocated + ' <span class="font-label-sm text-label-sm font-normal text-primary">kg</span>';
+    remMetric.innerHTML = Math.max(0, remaining) + ' <span class="font-label-sm text-label-sm font-normal text-on-surface-variant">kg</span>';
+
+    // Update progress bars
+    const bar1 = document.getElementById('bar-al-amal');
+    const bar2 = document.getElementById('bar-resala');
+    const p1 = Math.min(100, (v1 / total) * 100);
+    const p2 = Math.min(100 - p1, (v2 / total) * 100);
+    bar1.style.width = p1 + '%';
+    bar2.style.width = p2 + '%';
+
+    // Update validation feedback
+    const badge = document.getElementById('allocation-badge');
+    const notice = document.getElementById('validation-notice');
+    const confirmBtn = document.getElementById('confirm-btn');
+
+    if (remaining === 0) {
+      badge.className = "font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container text-primary font-semibold flex items-center gap-1";
+      badge.innerHTML = '<span class="material-symbols-outlined text-sm">check_circle</span><span>Fully Allocated</span>';
+      notice.className = "bg-surface-container-high/70 rounded-DEFAULT px-3 py-2 flex items-center gap-2 text-on-surface";
+      notice.innerHTML = '<span class="material-symbols-outlined text-primary text-base shrink-0">verified</span><span class="font-body-sm text-body-sm">100% of donation quantity allocated. Perfect match with zero overflow.</span>';
+      confirmBtn.disabled = false;
+      confirmBtn.classList.remove('opacity-50', 'pointer-events-none');
+    } else if (remaining > 0) {
+      badge.className = "font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-semibold flex items-center gap-1";
+      badge.innerHTML = '<span class="material-symbols-outlined text-sm">hourglass_top</span><span>' + remaining + ' kg Left</span>';
+      notice.className = "bg-surface-container-high/70 rounded-DEFAULT px-3 py-2 flex items-center gap-2 text-on-surface";
+      notice.innerHTML = '<span class="material-symbols-outlined text-tertiary text-base shrink-0">info</span><span class="font-body-sm text-body-sm">' + remaining + ' kg remaining to be distributed between recipients.</span>';
+      confirmBtn.disabled = false;
+      confirmBtn.classList.remove('opacity-50', 'pointer-events-none');
+    } else {
+      badge.className = "font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-error-container text-error font-semibold flex items-center gap-1";
+      badge.innerHTML = '<span class="material-symbols-outlined text-sm">warning</span><span>Over-allocated</span>';
+      notice.className = "bg-error-container/40 rounded-DEFAULT px-3 py-2 flex items-center gap-2 text-error";
+      notice.innerHTML = '<span class="material-symbols-outlined text-error text-base shrink-0">error</span><span class="font-body-sm text-body-sm font-medium">Exceeds total available (45 kg) by ' + Math.abs(remaining) + ' kg. Please reduce.</span>';
+      confirmBtn.disabled = true;
+      confirmBtn.classList.add('opacity-50', 'pointer-events-none');
+    }
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-primary font-semibold"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-2xl mb-0.5">grid_view</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="inventory" href="#"><span class="material-symbols-outlined text-2xl mb-0.5">inventory_2</span><span class="font-label-sm text-label-sm">Inventory</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] min-h-[44px] text-primary font-semibold transition-colors" data-path="donation-history" href="#"><span class="material-symbols-outlined text-2xl mb-0.5 fill-1">volunteer_activism</span><span class="font-label-sm text-label-sm">Donations</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-2xl mb-0.5">insert_chart</span><span class="font-label-sm text-label-sm">Reports</span></a><a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] min-h-[44px] text-on-surface-variant hover:text-primary transition-colors" data-path="profile" href="#"><span class="material-symbols-outlined text-2xl mb-0.5">person</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>

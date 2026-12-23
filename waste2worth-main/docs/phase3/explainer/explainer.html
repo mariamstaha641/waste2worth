@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Cairo;src:url(Cairo.ttf);font-weight:200 1000}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:Cairo,sans-serif;color:#0d2a24}
+#bg{position:absolute;inset:0;background:radial-gradient(1200px 900px at 85% 5%,#c9f2e2 0,rgba(201,242,226,0) 70%),radial-gradient(1000px 900px at 10% 100%,#d4f5e8 0,rgba(212,245,232,0) 70%),#f2fbf7}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55}
+#b1{width:420px;height:420px;background:#bfeedd;right:-140px;top:420px}
+#b2{width:300px;height:300px;background:#d9f4ea;left:-120px;top:1180px}
+/* stepper */
+#steps{position:absolute;top:58px;left:40px;right:40px;display:flex;gap:12px;justify-content:center;flex-direction:row-reverse;direction:rtl}
+.st{padding:10px 22px;border-radius:40px;background:#fff;border:2px solid #d3ece2;font-size:26px;font-weight:700;color:#7b9a90;transition:none;white-space:nowrap}
+.st.on{background:#156b5b;border-color:#156b5b;color:#fff}
+.st.done{color:#156b5b;border-color:#9fd9c5}
+#head{direction:rtl;position:absolute;top:140px;left:60px;right:60px;text-align:center}
+#title{font-size:66px;font-weight:900;color:#0d3b32;line-height:1.25}
+#subt{font-size:32px;font-weight:600;color:#3d7a6b;margin-top:2px}
+/* phone */
+#phone{position:absolute;left:224px;top:322px;width:632px;height:1326px;border-radius:70px;background:#10221e;padding:16px;box-shadow:0 40px 80px rgba(13,59,50,.28),0 0 0 3px #2f4a43 inset}
+#screen{position:relative;width:600px;height:1294px;border-radius:56px;overflow:hidden;background:#f2fbf7}
+#notch{position:absolute;top:16px;left:50%;width:150px;height:36px;margin-left:-75px;background:#10221e;border-radius:20px;z-index:5}
+.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;transform-origin:50% 30%}
+#screen .shot{top:0}
+/* browser */
+#web{position:absolute;left:50px;top:340px;width:980px;border-radius:22px;background:#fff;box-shadow:0 40px 80px rgba(13,59,50,.25);overflow:hidden;border:2px solid #d3ece2}
+#bar{height:58px;background:#eaf6f1;display:flex;align-items:center;padding:0 22px;gap:10px;direction:ltr}
+.dot{width:16px;height:16px;border-radius:50%}
+#url{margin-left:18px;flex:1;height:36px;border-radius:18px;background:#fff;font-size:21px;color:#3d7a6b;display:flex;align-items:center;padding:0 18px;font-family:Cairo}
+#wscreen{position:relative;width:976px;height:1241px;overflow:hidden}
+/* subtitles */
+#subbox{direction:rtl;position:absolute;left:60px;right:60px;bottom:58px;min-height:150px;display:flex;align-items:center;justify-content:center}
+#sub{background:#ffffff;border:2px solid #cfeadf;border-radius:30px;padding:22px 34px;font-size:40px;font-weight:700;line-height:1.5;text-align:center;color:#0d2a24;box-shadow:0 14px 34px rgba(13,59,50,.12);max-width:960px}
+/* intro / outro */
+#big{direction:rtl;position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 70px}
+.l1{font-size:58px;font-weight:700;color:#3d7a6b}
+.l2{font-size:96px;font-weight:900;color:#0d3b32;line-height:1.3;margin-top:10px}
+#logo{position:absolute;left:50%;top:330px;width:560px;margin-left:-280px}
+#tag{direction:rtl;position:absolute;left:0;right:0;top:1040px;text-align:center;font-size:56px;font-weight:900;color:#0d3b32;line-height:1.35}
+#roles{position:absolute;left:70px;right:70px;top:1290px;display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.rl{direction:rtl;background:#fff;border:2px solid #cfeadf;border-radius:30px;padding:26px 20px;font-size:40px;font-weight:800;color:#156b5b;text-align:center;box-shadow:0 10px 26px rgba(13,59,50,.08)}
+.rl small{display:block;font-size:27px;color:#5f8a7f;font-weight:600}
+#url2{position:absolute;left:0;right:0;top:1330px;text-align:center;font-size:34px;font-weight:700;color:#156b5b;direction:ltr}
+#cta{direction:rtl;position:absolute;left:0;right:0;top:1150px;text-align:center;font-size:64px;font-weight:900;color:#0d3b32;line-height:1.35}
+.hide{display:none!important}
+</style></head><body>
+<div id="bg"><div class="blob" id="b1"></div><div class="blob" id="b2"></div></div>
+<div id="steps"></div>
+<div id="head"><div id="title"></div><div id="subt"></div></div>
+<div id="phone"><div id="screen"></div></div>
+<div id="web"><div id="bar"><span class="dot" style="background:#f26b5b"></span><span class="dot" style="background:#f5c04a"></span><span class="dot" style="background:#4cc77d"></span><div id="url">2nsary.github.io/waste2worth/admin</div></div><div id="wscreen"></div></div>
+<div id="subbox"><div id="sub"></div></div>
+<div id="big"><div class="l1" id="bl1"></div><div class="l2" id="bl2"></div></div>
+<img id="logo" src="logo_full.png">
+<div id="tag"></div>
+<div id="roles">
+  <div class="rl">مقدّم أكل<small>مطاعم · سوبر ماركت · بيوت</small></div>
+  <div class="rl">جمعية خيرية<small>بتستقبل التبرعات</small></div>
+  <div class="rl">سواق توصيل<small>بيوصّل الأكل بأمان</small></div>
+  <div class="rl">أدمن<small>لوحة تحكم على الويب</small></div>
+</div>
+<div id="cta"></div><div id="url2">2nsary.github.io/waste2worth</div>
+<script src="scenes.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+const ROLES=['البداية','مقدّم الأكل','الجمعية','السواق','الأدمن'];
+$('steps').innerHTML=ROLES.map((r,i)=>`<div class="st" id="st${i}">${r}</div>`).join('');
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+const imgs={};
+function img(src){ if(!imgs[src]){const i=new Image();i.src=src;i.className='shot';imgs[src]=i;} return imgs[src]; }
+SCENES.forEach(s=>(s.shots||[]).forEach(x=>img(x[1])));
+window.ready=()=>Object.values(imgs).every(i=>i.complete)&&document.fonts.status==='loaded';
+function show(el,on){el.classList.toggle('hide',!on)}
+let curScene=-1;
+window.render=function(si,t){
+  const s=SCENES[si];
+  const special=!!s.kind;
+  show($('steps'),!special);show($('head'),!special);show($('subbox'),!special);
+  show($('phone'),!special&&!s.web);show($('web'),!special&&!!s.web);
+  show($('big'),special);show($('logo'),special);show($('tag'),special);
+  show($('roles'),s.kind==='intro');show($('cta'),s.kind==='outro');show($('url2'),s.kind==='outro');
+  if(special) return renderSpecial(s,t);
+  ROLES.forEach((r,i)=>{const e=$('st'+i);e.className='st'+(i===s.role?' on':(i<s.role?' done':''))});
+  // header (slides in at scene start)
+  const hi=ease(t/0.5);
+  $('title').textContent=s.title;$('subt').textContent=s.sub;
+  $('head').style.opacity=hi;$('head').style.transform=`translateY(${(1-hi)*-30}px)`;
+  // device intro only on the first app scene and on the web scene
+  const dev=s.web?$('web'):$('phone');
+  if(s.id==='02'||s.web){const p=ease(t/0.7);dev.style.opacity=p;dev.style.transform=`translateY(${(1-p)*120}px)`}
+  else{dev.style.opacity=1;dev.style.transform='none'}
+  // shots
+  const scr=s.web?$('wscreen'):$('screen');
+  [...scr.querySelectorAll('.shot')].forEach(e=>e.remove());
+  let k=0;for(let i=0;i<s.shots.length;i++) if(t>=s.shots[i][0]) k=i;
+  const layer=(i,op,dy)=>{const [st,src]=s.shots[i];const end=i+1<s.shots.length?s.shots[i+1][0]:s.dur;
+    const z=1+0.035*clamp((t-st)/Math.max(end-st,1));const e=img(src);
+    e.style.opacity=op;e.style.transform=`translateY(${dy}px) scale(${z})`;scr.appendChild(e)};
+  const into=t-s.shots[k][0];
+  if(k>0&&into<0.45){layer(k-1,1,0);const p=ease(into/0.45);layer(k,p,(1-p)*40)}
+  else layer(k,(k===0&&s.id!=='02')?1:1,0);
+  // subtitles: hold the last line across short gaps
+  let cur=null;for(let i=0;i<s.subs.length;i++){const [a,b,txt]=s.subs[i];const nb=i+1<s.subs.length?s.subs[i+1][0]:s.dur;
+    if(t>=a&&t<Math.max(b,nb-0.0)) cur=[a,txt];}
+  const sb=$('sub');
+  if(cur){sb.textContent=cur[1];const p=ease((t-cur[0])/0.25);sb.style.opacity=p;sb.style.transform=`translateY(${(1-p)*18}px)`}
+  else sb.style.opacity=0;
+};
+function renderSpecial(s,t){
+  const L=s.logoAt;
+  // big text cards
+  let c=null;for(const x of s.cards) if(t>=x[0]&&t<x[1]) c=x;
+  const big=$('big');
+  if(c){$('bl1').textContent=c[2];$('bl2').textContent=c[3];
+    const pin=ease((t-c[0])/0.5), pout=clamp((c[1]-t)/0.3);
+    big.style.opacity=Math.min(pin,pout);big.style.transform=`translateY(${(1-pin)*40}px)`;
+    $('bl2').style.transform=`scale(${0.94+0.06*ease((t-c[0])/0.7)})`;}
+  else big.style.opacity=0;
+  // logo end card
+  const lp=t>=L?ease((t-L)/0.8):0;
+  $('logo').style.opacity=lp;$('logo').style.transform=`scale(${0.85+0.15*lp})`;
+  $('tag').textContent=s.kind==='intro'?'بيحوّل الأكل اللي بيترمي لقيمة':'';
+  $('tag').style.opacity=t>=L+0.5?ease((t-L-0.5)/0.6):0;
+  if(s.kind==='intro'){
+    [...document.querySelectorAll('.rl')].forEach((e,i)=>{const a=L+1.4+i*0.35;const p=t>=a?ease((t-a)/0.5):0;
+      e.style.opacity=p;e.style.transform=`translateY(${(1-p)*40}px)`});
+  } else {
+    $('logo').style.top='300px';
+    $('cta').innerHTML='متخليش الأكل يترمي…<br>خلّيه يفرق 💚'.replace(' 💚','');
+    const cp=t>=L+0.2?ease((t-L-0.2)/0.6):0;$('cta').style.opacity=cp;$('cta').style.transform=`translateY(${(1-cp)*30}px)`;
+    const up=t>=L+1.0?ease((t-L-1.0)/0.6):0;$('url2').style.opacity=up;$('url2').style.top='1420px';
+  }
+}
+</script></body></html>

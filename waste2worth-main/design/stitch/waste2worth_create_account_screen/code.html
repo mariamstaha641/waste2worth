@@ -1,0 +1,179 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_blank" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+      }
+      body {
+        overscroll-behavior-y: none;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#159B7A",
+            "primary-dark": "#126B57",
+            "surface": "#F5F8F5",
+            "on-surface": "#102725",
+            "on-surface-variant": "#819391",
+            "outline-variant": "#DCE6E2"
+          },
+          fontFamily: {
+            "display": ["Epilogue", "sans-serif"],
+            "sans": ["Plus Jakarta Sans", "sans-serif"]
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F5F8F5] text-[#102725] font-sans min-h-screen relative flex flex-col overflow-x-hidden">
+<!-- Subtle Light Mint Organic Waves Background -->
+<div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+<svg class="absolute bottom-0 left-0 w-full h-64 sm:h-72" fill="none" preserveAspectRatio="none" viewBox="0 0 390 260" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 95C70 60 140 120 220 90C295 62 345 25 390 45V260H0V95Z" fill="#EAF5EF"></path>
+<path d="M0 145C85 110 175 170 265 135C325 112 365 120 390 135V260H0V145Z" fill="#E1F1E8" opacity="0.7"></path>
+<path d="M0 195C95 175 190 220 295 195C340 184 370 190 390 200V260H0V195Z" fill="#D8ECE1" opacity="0.55"></path>
+</svg>
+</div>
+<!-- iOS Status Bar -->
+<div class="fixed top-0 inset-x-0 z-50 pt-safe bg-[#F5F8F5]/80 backdrop-blur-xl">
+<div class="h-11 px-5 flex items-center justify-between text-[#102725]">
+<span class="text-xs font-bold tracking-tight">9:41</span>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">signal_cellular_alt</span>
+<span class="material-symbols-outlined text-[16px]">wifi</span>
+<span class="material-symbols-outlined text-[18px]">battery_full</span>
+</div>
+</div>
+</div>
+<main class="flex-1 flex flex-col relative z-10 w-full pt-11 pb-safe px-4">
+<div class="flex flex-col w-full max-w-md mx-auto pb-8">
+<!-- Top Branding Header -->
+<div class="flex flex-col items-center justify-center pt-3 pb-3 text-center"><img alt="Waste2Worth Logo" class="h-24 w-auto object-contain mx-auto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwBb794w5Bnjx8NiBHRW28VnGP09gZYpDZKIhrO7Wyv4sa2ZQGI8NKDKuLJo-mPYB42c0g2ROIdZN5tajwSiKrhmCtgnS1ljAcGz3n8mj-OXM98lps7P4NS7AJAMrSeOdpYfvG2fCqG5u5IfYButwcW2pU0UuafZvSZ5y8qEAE7nxm4-O5G0YU60VtqriaGayNASiRQGG3M0zoSNRKRkUrFf0m05tdEtuJOaaVy-qtfYkzISDChqI"></div>
+<!-- Main Register Card Container -->
+<div class="w-full bg-[#FFFFFF] rounded-3xl shadow-[0_12px_36px_-12px_rgba(16,39,37,0.08)] p-6">
+<!-- Card Title & Subtitle -->
+<div class="mb-5">
+<h2 class="font-display text-[22px] leading-7 font-bold text-[#102725] tracking-tight">Create your account</h2>
+<p class="text-[13px] text-[#819391] mt-1">Join us in reducing food waste.</p>
+</div>
+<form class="space-y-3.5" onsubmit="event.preventDefault();">
+<!-- Full Name Field -->
+<div>
+<label class="block text-[13px] font-semibold text-[#3B524F] mb-1.5" for="fullName">Full name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#819391] text-[20px] pointer-events-none">person</span>
+<input class="w-full bg-white border border-[#DCE6E2] text-[#102725] placeholder:text-[#819391] text-[14px] pl-11 pr-4 py-3 rounded-xl focus:outline-none focus:border-[#159B7A] focus:ring-1 focus:ring-[#159B7A] transition-all" id="fullName" placeholder="Enter your full name" type="text">
+</div>
+</div>
+<!-- Email Field -->
+<div>
+<label class="block text-[13px] font-semibold text-[#3B524F] mb-1.5" for="email">Email</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#819391] text-[20px] pointer-events-none">mail</span>
+<input class="w-full bg-white border border-[#DCE6E2] text-[#102725] placeholder:text-[#819391] text-[14px] pl-11 pr-4 py-3 rounded-xl focus:outline-none focus:border-[#159B7A] focus:ring-1 focus:ring-[#159B7A] transition-all" id="email" placeholder="Enter your email" type="email">
+</div>
+</div>
+<!-- Password Field -->
+<div>
+<label class="block text-[13px] font-semibold text-[#3B524F] mb-1.5" for="password">Password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#819391] text-[20px] pointer-events-none">lock</span>
+<input class="w-full bg-white border border-[#DCE6E2] text-[#102725] placeholder:text-[#819391] text-[14px] pl-11 pr-11 py-3 rounded-xl focus:outline-none focus:border-[#159B7A] focus:ring-1 focus:ring-[#159B7A] transition-all" id="password" placeholder="Create a password" type="password" value="HealthyEarth2024!">
+<button aria-label="Toggle password visibility" class="absolute right-3.5 text-[#5E7370] hover:text-[#159B7A] flex items-center justify-center p-1" id="togglePassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="pwdIcon">visibility</span>
+</button>
+</div>
+<!-- Password Strength Indicator -->
+<div class="mt-2">
+<div class="w-full h-1.5 bg-[#E6ECE9] rounded-full overflow-hidden">
+<div class="bg-[#159B7A] h-full w-2/3 rounded-full"></div>
+</div>
+<p class="text-[12px] font-medium text-[#159B7A] mt-1.5">Good password strength</p>
+</div>
+</div>
+<!-- Confirm Password Field -->
+<div>
+<label class="block text-[13px] font-semibold text-[#3B524F] mb-1.5" for="confirmPassword">Confirm password</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-[#819391] text-[20px] pointer-events-none">lock</span>
+<input class="w-full bg-white border border-[#DCE6E2] text-[#102725] placeholder:text-[#819391] text-[14px] pl-11 pr-11 py-3 rounded-xl focus:outline-none focus:border-[#159B7A] focus:ring-1 focus:ring-[#159B7A] transition-all" id="confirmPassword" placeholder="Confirm your password" type="password" value="HealthyEarth2024!">
+<button aria-label="Toggle confirm password visibility" class="absolute right-3.5 text-[#5E7370] hover:text-[#159B7A] flex items-center justify-center p-1" id="toggleConfirmPassword" type="button">
+<span class="material-symbols-outlined text-[20px]" id="confirmPwdIcon">visibility</span>
+</button>
+</div>
+</div>
+<!-- Submit CTA Button -->
+<button class="w-full bg-[#159B7A] hover:bg-[#128669] text-white font-semibold text-[15px] py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-[#159B7A]/20 active:scale-[0.99] transition-all mt-4" type="button">
+<span>Create account</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Google Sign In Alternative -->
+<button class="w-full bg-white hover:bg-[#F5F8F5] border border-[#DCE6E2] text-[#102725] font-semibold text-[14px] py-3 rounded-xl flex items-center justify-center gap-2.5 active:scale-[0.99] transition-all mt-2.5" type="button">
+<svg aria-hidden="true" class="w-4 h-4" viewBox="0 0 24 24">
+<path d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.8-2.4 3.65v3.03h3.88c2.27-2.09 3.66-5.17 3.66-9.12z" fill="#4285F4"></path>
+<path d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.03c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.13C3.27 21.39 7.37 24 12 24z" fill="#34A853"></path>
+<path d="M5.28 14.29c-.25-.72-.38-1.49-.38-2.29s.13-1.57.38-2.29V6.57H1.25C.45 8.16 0 9.98 0 12s.45 3.84 1.25 5.43l4.03-3.14z" fill="#FBBC05"></path>
+<path d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.37 0 3.27 2.61 1.25 6.57l4.03 3.14c.95-2.83 3.6-4.96 6.72-4.96z" fill="#EA4335"></path>
+</svg>
+<span>Continue with Google</span>
+</button>
+</form>
+<!-- Sign In Bottom Link -->
+<div class="mt-5 text-center">
+<p class="text-[13px] text-[#819391]">
+            Already have an account?
+            <a class="text-[#159B7A] hover:text-[#126B57] font-semibold ml-1" href="#signin">Sign in</a>
+</p>
+</div>
+</div>
+</div>
+<script>
+      (function() {
+        function setupToggle(buttonId, inputId, iconId) {
+          const btn = document.getElementById(buttonId);
+          const input = document.getElementById(inputId);
+          const icon = document.getElementById(iconId);
+          if (!btn || !input || !icon) return;
+
+          btn.addEventListener('click', function() {
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            icon.textContent = isPassword ? 'visibility_off' : 'visibility';
+          });
+        }
+
+        setupToggle('togglePassword', 'password', 'pwdIcon');
+        setupToggle('toggleConfirmPassword', 'confirmPassword', 'confirmPwdIcon');
+      })();
+    </script>
+</main>
+
+
+</body></html>

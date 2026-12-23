@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<meta content="mobile_tab" name="shell-type"/>
+<title>Waste2Worth – Inventory Overview</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            primary: "#159B7A",
+            "primary-dark": "#0e785e",
+            "primary-light": "#e8f7f3",
+            surface: "#F5F8F5",
+            card: "#FFFFFF",
+            "on-surface": "#102725",
+            "on-surface-variant": "#819391",
+            outline: "#DCE6E2",
+            "outline-variant": "#EAEFEA",
+            error: "#DC2626",
+            "error-light": "#FEF2F2",
+            warning: "#D97706",
+            "warning-light": "#FFFBEB",
+            info: "#0284C7"
+          },
+          fontFamily: {
+            epilogue: ["Epilogue", "sans-serif"]
+          },
+          borderRadius: {
+            DEFAULT: "1rem",
+            lg: "1.25rem",
+            xl: "1.5rem",
+            "2xl": "1.25rem",
+            "3xl": "1.75rem",
+            full: "9999px"
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    @layer base {
+      html, body {
+        width: 100%;
+        max-width: 430px;
+        margin: 0 auto;
+        padding: 0;
+        background-color: #F5F8F5;
+        font-family: 'Epilogue', sans-serif;
+      }
+      body {
+        overscroll-behavior: none;
+        -webkit-font-smoothing: antialiased;
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 16px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen relative antialiased selection:bg-primary/20">
+<!-- TOP APP BAR -->
+<header class="sticky top-0 w-full z-40 bg-surface/90 backdrop-blur-md border-b border-outline/50 pt-safe">
+<div class="px-4 py-3 flex items-center justify-between gap-3">
+<!-- Logo & Store Context -->
+<div class="flex items-center gap-2.5 min-w-0">
+<div class="w-9 h-9 rounded-xl bg-card border border-outline/60 flex items-center justify-center p-1 shadow-sm overflow-hidden flex-shrink-0">
+<img alt="Waste2Worth Logo" class="w-full h-full object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAP1hXt8Cq7dfkcS2fVvf9mTofb6dy5dt11w0bXivBRsMbVzoBqdkB3vVVxzkuHDGa9u5fX1rsDsIdcp9aYWgmUE-w60Tqca3Os_7EDd5HknwF89mDwpeMk0PY-lXQ5P02yLB5YjTMG1mxZo59YHhcfC0WwRqLnAGnv3RH4LaJCOhwo8p3NVmC_Fj79piR2lMTzImY2Ypjgy8BLBEpZweENYM5YfSI6gfnY1yBhsZHcV4XBBQPwRFQ"/>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-bold text-[17px] text-on-surface leading-tight tracking-tight">Inventory</span>
+<span class="inline-flex items-center px-1.5 py-0.2 rounded-full bg-primary/10 text-primary text-[10px] font-semibold">Staff</span>
+</div>
+<!-- Branch Switcher Pill -->
+<button class="flex items-center gap-1 text-[11px] text-on-surface-variant hover:text-on-surface transition-colors text-left truncate pt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse inline-block"></span>
+<span class="truncate font-medium">Downtown Main Branch</span>
+<span class="material-symbols-outlined text-[14px]">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Action Icons -->
+<div class="flex items-center gap-1 flex-shrink-0">
+<button aria-label="Notifications" class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface hover:bg-card border border-transparent hover:border-outline transition-colors relative">
+<span class="material-symbols-outlined text-[21px]">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary/15 text-primary border border-primary/20 flex items-center justify-center font-bold text-xs ml-0.5">
+<span class="material-symbols-outlined text-[19px]">account_circle</span>
+</div>
+</div>
+</div>
+</header>
+<!-- MAIN SCROLLABLE CONTENT -->
+<main class="flex-1 flex flex-col px-4 pt-3 pb-24 gap-4">
+<!-- PAGE TITLE & LIVE SYNC -->
+<div class="flex items-center justify-between">
+<div>
+<h1 class="text-xl font-bold text-on-surface tracking-tight">Inventory Overview</h1>
+<p class="text-xs text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+          Live Sync • Updated 2m ago
+        </p>
+</div>
+<button class="px-2.5 py-1 rounded-full bg-card border border-outline text-xs font-semibold text-on-surface-variant flex items-center gap-1 shadow-sm hover:text-on-surface">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+<span>Filter</span>
+</button>
+</div>
+<!-- SUMMARY CARDS (4-GRID) -->
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Card 1: Total Batches -->
+<div class="p-3.5 rounded-2xl bg-card border border-outline shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Total Batches</span>
+<div class="w-7 h-7 rounded-lg bg-primary-light flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[16px]">inventory_2</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-2xl font-bold text-on-surface">148</span>
+<span class="text-[11px] text-primary font-medium">active</span>
+</div>
+</div>
+<!-- Card 2: Available Qty -->
+<div class="p-3.5 rounded-2xl bg-card border border-outline shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Available Qty</span>
+<div class="w-7 h-7 rounded-lg bg-emerald-50 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined text-[16px]">scale</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-2xl font-bold text-on-surface">420</span>
+<span class="text-[11px] text-on-surface-variant font-medium">kg in stock</span>
+</div>
+</div>
+<!-- Card 3: Reserved -->
+<div class="p-3.5 rounded-2xl bg-card border border-outline shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-medium text-on-surface-variant">Reserved</span>
+<div class="w-7 h-7 rounded-lg bg-sky-50 flex items-center justify-center text-info">
+<span class="material-symbols-outlined text-[16px]">lock_clock</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-2xl font-bold text-on-surface">65</span>
+<span class="text-[11px] text-on-surface-variant font-medium">kg for pickup</span>
+</div>
+</div>
+<!-- Card 4: Expiring Soon (< 48h) -->
+<div class="p-3.5 rounded-2xl bg-error-light border border-red-200 shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between">
+<span class="text-xs font-semibold text-error">Expiring Soon</span>
+<div class="w-7 h-7 rounded-lg bg-red-100 flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[16px]">alarm</span>
+</div>
+</div>
+<div class="mt-2 flex items-baseline gap-1.5">
+<span class="text-2xl font-bold text-error">6</span>
+<span class="text-[11px] text-red-600 font-semibold">&lt; 48h urgency</span>
+</div>
+</div>
+</div>
+<!-- SEARCH & ACTION BAR -->
+<div class="flex items-center gap-2 mt-0.5">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full h-10 pl-9 pr-3 rounded-full bg-card border border-outline text-xs text-on-surface placeholder:text-on-surface-variant focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary shadow-sm" placeholder="Search batch or category..." type="text"/>
+</div>
+<button class="h-10 px-3.5 rounded-full bg-primary text-white font-semibold text-xs flex items-center gap-1 shadow-sm hover:bg-primary-dark transition-all flex-shrink-0 active:scale-95">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Add</span>
+</button>
+</div>
+<!-- FILTER CHIPS (HORIZONTAL SCROLL) -->
+<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 pb-0.5">
+<button class="px-3 py-1.5 rounded-full bg-primary text-white text-xs font-semibold shrink-0 shadow-sm flex items-center gap-1">
+<span>All</span>
+<span class="px-1.5 py-0.2 rounded-full bg-white/20 text-[10px]">148</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-card border border-outline text-on-surface-variant text-xs font-medium shrink-0 shadow-sm hover:border-primary/50 transition-colors flex items-center gap-1">
+<span>Vegetables</span>
+<span class="text-on-surface-variant/70 text-[10px]">42</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-card border border-outline text-on-surface-variant text-xs font-medium shrink-0 shadow-sm hover:border-primary/50 transition-colors flex items-center gap-1">
+<span>Bakery</span>
+<span class="text-on-surface-variant/70 text-[10px]">28</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-card border border-outline text-on-surface-variant text-xs font-medium shrink-0 shadow-sm hover:border-primary/50 transition-colors flex items-center gap-1">
+<span>Dairy</span>
+<span class="text-on-surface-variant/70 text-[10px]">19</span>
+</button>
+<button class="px-3 py-1.5 rounded-full bg-card border border-outline text-on-surface-variant text-xs font-medium shrink-0 shadow-sm hover:border-primary/50 transition-colors flex items-center gap-1">
+<span>Fruits</span>
+<span class="text-on-surface-variant/70 text-[10px]">31</span>
+</button>
+</div>
+<!-- TRACKED BATCHES SECTION -->
+<section class="flex flex-col gap-2.5 mt-1">
+<div class="flex items-center justify-between">
+<h2 class="text-sm font-bold text-on-surface tracking-tight">Tracked Batches</h2>
+<a class="text-xs font-semibold text-primary hover:underline flex items-center gap-0.5" href="#">
+<span>View All</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+</a>
+</div>
+<div class="flex flex-col gap-2">
+<!-- ROW 1: Vegetables -->
+<div class="p-3 rounded-2xl bg-card border border-outline shadow-sm flex items-center justify-between gap-3 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">nutrition</span>
+</div>
+<div class="min-w-0">
+<h3 class="text-sm font-bold text-on-surface truncate leading-tight">Fresh Vegetables</h3>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">#VEG-2026-014 • <span class="font-medium text-on-surface">25 kg remaining</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold border border-amber-200">
+              2 days left
+            </span>
+<span class="text-[10px] text-on-surface-variant">Bin B-03</span>
+</div>
+</div>
+<!-- ROW 2: Bakery & Pastries -->
+<div class="p-3 rounded-2xl bg-card border border-red-200 shadow-sm flex items-center justify-between gap-3 hover:border-error/40 transition-colors bg-red-50/20">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-red-100 text-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">bakery_dining</span>
+</div>
+<div class="min-w-0">
+<h3 class="text-sm font-bold text-on-surface truncate leading-tight">Bakery &amp; Pastries</h3>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">#BAK-2026-079 • <span class="font-medium text-on-surface">8 kg remaining</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-error text-white text-[11px] font-semibold shadow-xs">
+              Expired
+            </span>
+<span class="text-[10px] text-error font-medium">Needs triage</span>
+</div>
+</div>
+<!-- ROW 3: Dairy & Eggs -->
+<div class="p-3 rounded-2xl bg-card border border-outline shadow-sm flex items-center justify-between gap-3 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">local_cafe</span>
+</div>
+<div class="min-w-0">
+<h3 class="text-sm font-bold text-on-surface truncate leading-tight">Dairy &amp; Eggs</h3>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">#DAI-2026-042 • <span class="font-medium text-on-surface">18 kg remaining</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 text-[11px] font-semibold border border-amber-200">
+              4 days left
+            </span>
+<span class="text-[10px] text-on-surface-variant">Cold Bay 01</span>
+</div>
+</div>
+<!-- ROW 4: Grains & Rice -->
+<div class="p-3 rounded-2xl bg-card border border-outline shadow-sm flex items-center justify-between gap-3 hover:border-primary/40 transition-colors">
+<div class="flex items-center gap-3 min-w-0">
+<div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">grain</span>
+</div>
+<div class="min-w-0">
+<h3 class="text-sm font-bold text-on-surface truncate leading-tight">Grains &amp; Rice</h3>
+<p class="text-[11px] text-on-surface-variant font-mono mt-0.5">#GRN-2026-102 • <span class="font-medium text-on-surface">60 kg remaining</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1 flex-shrink-0">
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold border border-emerald-200">
+              Normal
+            </span>
+<span class="text-[10px] text-on-surface-variant">Dry Storage</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BOTTOM NAVIGATION BAR -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-[430px] mx-auto z-50 pb-safe bg-card/95 backdrop-blur-xl border-t border-outline shadow-[0_-4px_16px_rgba(0,0,0,0.04)]">
+<div class="h-16 px-2 flex items-center justify-around">
+<!-- Tab 1: Home -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="text-[11px] font-medium">Home</span>
+</a>
+<!-- Tab 2: Inventory (ACTIVE) -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-primary transition-colors gap-0.5 font-bold" href="#">
+<div class="relative">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="absolute -top-0.5 -right-1 w-1.5 h-1.5 rounded-full bg-primary"></span>
+</div>
+<span class="text-[11px]">Inventory</span>
+</a>
+<!-- Tab 3: Donations -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" href="#">
+<span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
+<span class="text-[11px] font-medium">Donations</span>
+</a>
+<!-- Tab 4: Reports -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" href="#">
+<span class="material-symbols-outlined text-[22px]">query_stats</span>
+<span class="text-[11px] font-medium">Reports</span>
+</a>
+<!-- Tab 5: Profile -->
+<a class="flex flex-col items-center justify-center flex-1 h-full text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" href="#">
+<span class="material-symbols-outlined text-[22px]">store</span>
+<span class="text-[11px] font-medium">Profile</span>
+</a>
+</div>
+</nav>
+</body></html>

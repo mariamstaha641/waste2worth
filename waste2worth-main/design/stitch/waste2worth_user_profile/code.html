@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed-variant": "#00513e", "outline-variant": "#EAEFEA", "tertiary-container": "#b7584b", "inverse-primary": "#68dab6", "surface-bright": "#FFFFFF", "surface-tint": "#006c53", "surface": "#F5F8F5", "surface-container-high": "#d4edea", "primary": "#006951", "tertiary-fixed-dim": "#ffb4a9", "on-primary": "#ffffff", "tertiary-fixed": "#ffdad5", "outline": "#DCE6E2", "on-secondary-container": "#196f5b", "surface-dim": "#E5EBE8", "surface-container-highest": "#EAF5EF", "on-primary-container": "#f5fff8", "on-secondary": "#ffffff", "on-surface-variant": "#3d4944", "surface-variant": "#cee8e4", "tertiary": "#984135", "surface-container": "#d9f3ef", "secondary-fixed": "#a3f2d8", "on-surface": "#071f1d", "primary-fixed-dim": "#68dab6", "inverse-on-surface": "#dcf6f2", "on-error": "#ffffff", "primary-container": "#008467", "on-primary-fixed": "#002117", "primary-fixed": "#85f7d1", "inverse-surface": "#1e3432", "on-tertiary-fixed": "#400101", "secondary": "#116b57", "secondary-fixed-dim": "#87d6bd", "error": "#DC2626", "on-tertiary-fixed-variant": "#7c2c23", "on-secondary-fixed-variant": "#005140", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-background": "#071f1d", "on-tertiary": "#ffffff", "background": "#e5fffb", "secondary-container": "#a0efd6", "surface-container-low": "#dff9f5", "on-tertiary-container": "#fffbff", "on-secondary-fixed": "#002018" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-desktop": "1.5rem", "margin": "1rem", "space-xl": "2rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "1rem" }, "fontFamily": { "title-lg": ["Epilogue"], "body-sm": ["Epilogue"], "headline-sm": ["Epilogue"], "body-lg": ["Epilogue"], "headline-lg": ["Epilogue"], "body-md": ["Epilogue"], "label-sm": ["Epilogue"], "label-md": ["Epilogue"], "headline-md": ["Epilogue"], "label-lg": ["Epilogue"], "title-md": ["Epilogue"] }, "fontSize": { "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-sm": ["20px", {"lineHeight": "26px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "700"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-surface-container-highest flex items-center justify-center text-primary"><span class="material-symbols-outlined text-headline-sm">eco</span></div><span class="font-title-lg text-title-lg text-on-surface tracking-tight font-bold">Waste2Worth</span></div><div class="flex items-center gap-space-sm"><button aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center rounded-full text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span><span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline" src="https://lh3.googleusercontent.com/aida/ALJJyrAZRJ3H9XycIaslNAIR33ngpNW7LCj1n_op3ntQmZPNU8Vs-3hnKJvq4npiKxRMnNDJi0pWwm5Qt3expXE9CY59iKK9yB9uwPq3YbOpOWYyIw8jGGzDjMXHM12C3zK0RWxpDTy0F1VJym9bx6wFC1zg-fC2xU-jJ-XILh-U0oqdiMpKjZWbY2OOkX95EkPWC47gjlgqXWaPrqqthmirVXRoGmnP730oiS7QtAMz3ufPC3Fz2fl2DIB3cw"/></div></div></header><main class="flex flex-col relative w-full pt-16 pb-24 bg-surface min-h-screen"><div class="flex flex-col w-full px-gutter pb-space-lg gap-space-md">
+<!-- Interactive Toast Notification (Micro-interaction) -->
+<div class="hidden transform transition-all duration-300 fixed top-20 left-4 right-4 z-50 bg-on-surface text-on-primary py-space-sm px-space-md rounded-full shadow-lg flex items-center justify-between" id="toastNotification">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-title-md text-primary-fixed">check_circle</span>
+<span class="font-body-sm text-body-sm" id="toastMsg">Action completed</span>
+</div>
+<button class="text-on-primary/70 hover:text-on-primary p-0.5" onclick="dismissToast()">
+<span class="material-symbols-outlined text-body-lg">close</span>
+</button>
+</div>
+<!-- User Profile Summary Card -->
+<div class="bg-surface-bright rounded-lg p-space-md shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-space-md relative overflow-hidden">
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<div class="w-16 h-16 rounded-full bg-surface-container-highest flex items-center justify-center font-headline-sm text-headline-sm text-primary font-bold overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Close up professional portrait of Ahmed Hassan, an Egyptian operations manager in his late 30s with a warm and approachable smile, dressed in a sharp crisp collared olive shirt against an out-of-focus clean modern grocery warehouse setting with natural sunlight." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2F-RyAHLkTH4ESva3JO8zVTPIWaioYBN_2t_XN_4kHV6i7bAQKcTqcvTX1TBTAaZBLHx5MtnOqww36SPlb6vDaNK-gLcPgiCIRAMoxkMRwqCsKBouePwnwvK7xU2pd9U78ODmJUJcJ5akDmQ2Nf_gk6BpVDs8QZQhBY17_2gkvFE_BjTvp6Hyn7sTxJ6vevl_H2G08i1hPce5dl7EKqT561a13QW7dnm50i4aNg"/>
+</div>
+<span class="absolute bottom-0 right-0 w-4 h-4 bg-primary-container rounded-full flex items-center justify-center" title="Active">
+<span class="w-2 h-2 bg-surface-bright rounded-full"></span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-space-xs flex-wrap">
+<h2 class="font-title-lg text-title-lg text-on-surface font-bold truncate">Ahmed Hassan</h2>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium">Branch Operations Manager</span>
+<div class="flex items-center gap-space-xs mt-1">
+<span class="inline-flex items-center gap-1 bg-surface-container-highest text-secondary text-label-sm font-label-sm px-2.5 py-0.5 rounded-full">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              Active Account
+            </span>
+</div>
+</div>
+</div>
+<button aria-label="Quick edit" class="w-10 h-10 rounded-full bg-surface hover:bg-surface-container-highest flex items-center justify-center text-on-surface-variant transition-colors" onclick="triggerEditModal()">
+<span class="material-symbols-outlined text-title-md">edit</span>
+</button>
+</div>
+<!-- Contact Info Sub-block -->
+<div class="bg-surface rounded-DEFAULT p-space-sm flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm px-space-xs py-1 text-on-surface-variant">
+<div class="w-7 h-7 rounded-full bg-surface-bright flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-body-md">mail</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface truncate">ahmed.hassan@cairoharvest.eg</span>
+</div>
+<div class="flex items-center gap-space-sm px-space-xs py-1 text-on-surface-variant">
+<div class="w-7 h-7 rounded-full bg-surface-bright flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-body-md">call</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface font-medium">+20 102 345 6789</span>
+</div>
+</div>
+</div>
+<!-- Organization & Branch Details Card -->
+<div class="bg-surface-bright rounded-lg p-space-md shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-title-md">corporate_fare</span>
+<h3 class="font-title-md text-title-md text-on-surface font-bold">Organization & Branch</h3>
+</div>
+<span class="bg-surface-container-highest text-secondary text-label-sm font-label-sm px-2 py-0.5 rounded-full">Verified Partner</span>
+</div>
+<!-- Organization Meta -->
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cairo Harvest Markets Ltd</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">REG-EG-49210-C</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Supermarket Chain / Food Provider</p>
+</div>
+<div class="h-px w-full bg-surface-dim"></div>
+<!-- Branch Meta -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-start gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-body-md">storefront</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Downtown Main Branch</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Branch ID: BR-101</span>
+</div>
+</div>
+<div class="flex items-start gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface flex items-center justify-center text-primary shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-body-md">pin_drop</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-on-surface">14 Talaat Harb St, Downtown</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Cairo, Egypt</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-7 h-7 rounded-full bg-surface flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-body-md">schedule</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">08:00 AM – 11:30 PM</span>
+<span class="inline-block w-1.5 h-1.5 rounded-full bg-primary-container"></span>
+<span class="font-label-sm text-label-sm text-primary font-semibold">Open Now</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Overview & Quick Metrics -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="bg-surface-bright rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_30px_rgba(16,39,37,0.04)]">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Surplus Saved</span>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">recycling</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">1,420 kg</span>
+<span class="font-label-sm text-label-sm text-secondary mt-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-label-sm">trending_up</span> This month
+      </span>
+</div>
+<div class="bg-surface-bright rounded-lg p-space-md flex flex-col justify-between shadow-[0_8px_30px_rgba(16,39,37,0.04)]">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Active Dispatches</span>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-body-md">local_shipping</span>
+</div>
+</div>
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold">4 Orders</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant mt-1 flex items-center gap-0.5">
+<span class="material-symbols-outlined text-label-sm">schedule</span> Downtown zone
+      </span>
+</div>
+</div>
+<!-- Quick Actions & Role-Specific Capabilities -->
+<div class="bg-surface-bright rounded-lg p-space-md shadow-[0_8px_30px_rgba(16,39,37,0.04)] flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-1">Account & Management</span>
+<!-- Edit Profile Action Button -->
+<button class="w-full h-13 py-3 px-space-sm rounded-DEFAULT flex items-center justify-between hover:bg-surface transition-colors text-left group" onclick="triggerEditModal()">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface group-hover:bg-surface-bright flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-title-md">person_outline</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Edit Profile</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Update contact details and preferences</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-title-md group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<!-- Authorized Manager Role Action Button -->
+<button class="w-full h-13 py-3 px-space-sm rounded-DEFAULT flex items-center justify-between hover:bg-surface transition-colors text-left group" onclick="showToast('Loading Staff Management console...')">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface group-hover:bg-surface-bright flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-title-md">badge</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Staff Management</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-1.5 py-0.2 rounded font-bold">Admin</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Manage 6 branch staff members & shifts</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-title-md group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+<!-- Branch Impact Reports Direct Row -->
+<button class="w-full h-13 py-3 px-space-sm rounded-DEFAULT flex items-center justify-between hover:bg-surface transition-colors text-left group" onclick="showToast('Generating Branch Environmental Audit PDF...')">
+<div class="flex items-center gap-space-sm">
+<div class="w-9 h-9 rounded-full bg-surface group-hover:bg-surface-bright flex items-center justify-center text-primary transition-colors">
+<span class="material-symbols-outlined text-title-md">receipt_long</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-lg text-label-lg text-on-surface font-semibold">Branch Compliance Log</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Inspect sanitation & rescue logs</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-title-md group-hover:translate-x-0.5 transition-transform">chevron_right</span>
+</button>
+</div>
+<!-- Sign Out Destructive Row -->
+<div class="bg-surface-bright rounded-lg p-space-sm shadow-[0_8px_30px_rgba(16,39,37,0.04)]">
+<button class="w-full h-12 rounded-full flex items-center justify-center gap-space-xs text-error hover:bg-error-container/20 transition-colors" onclick="confirmSignOut()">
+<span class="material-symbols-outlined text-title-md">logout</span>
+<span class="font-label-lg text-label-lg font-semibold">Sign Out of Downtown Branch</span>
+</button>
+</div>
+<!-- Subtle App Versioning Metadata -->
+<div class="flex flex-col items-center justify-center pt-space-xs pb-space-sm">
+<span class="font-label-sm text-label-sm text-on-surface-variant/70">Waste2Worth Operations Suite • v2.4.1</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant/50">Partner ID: EG-CAI-HARVEST-101</span>
+</div>
+<!-- Interactive Slide-over for Edit Profile (Mobile sheet simulation) -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-end justify-center transition-opacity duration-300" id="editModal">
+<div class="w-full max-w-lg bg-surface-bright rounded-t-xl p-space-lg flex flex-col gap-space-md shadow-2xl max-h-[795px] overflow-y-auto">
+<div class="flex items-center justify-between pb-space-xs">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">manage_accounts</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-bold">Edit Profile Info</h4>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface flex items-center justify-center text-on-surface-variant" onclick="dismissEditModal()">
+<span class="material-symbols-outlined text-title-md">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Full Legal Name</span>
+<input class="h-12 px-space-md rounded-DEFAULT bg-surface text-on-surface font-body-md focus:outline-none focus:ring-1 focus:ring-primary" readonly="" type="text" value="Ahmed Hassan"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Primary Email</span>
+<input class="h-12 px-space-md rounded-DEFAULT bg-surface text-on-surface font-body-md focus:outline-none focus:ring-1 focus:ring-primary" id="editEmail" type="email" value="ahmed.hassan@cairoharvest.eg"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Mobile Phone Number</span>
+<input class="h-12 px-space-md rounded-DEFAULT bg-surface text-on-surface font-body-md focus:outline-none focus:ring-1 focus:ring-primary" id="editPhone" type="tel" value="+20 102 345 6789"/>
+</label>
+<label class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface-variant">Designation</span>
+<input class="h-12 px-space-md rounded-DEFAULT bg-surface-container-highest text-on-surface font-body-md cursor-not-allowed" disabled="" type="text" value="Branch Operations Manager"/>
+</label>
+</div>
+<div class="flex gap-space-sm pt-space-xs">
+<button class="flex-1 h-12 rounded-full bg-surface text-on-surface font-label-lg font-semibold hover:bg-surface-dim transition-colors" onclick="dismissEditModal()">
+          Cancel
+        </button>
+<button class="flex-1 h-12 rounded-full bg-primary text-on-primary font-label-lg font-semibold shadow-[0_4px_14px_rgba(21,155,122,0.25)] hover:opacity-95 transition-opacity" onclick="saveProfile()">
+          Save Changes
+        </button>
+</div>
+</div>
+</div>
+<!-- Sign Out Confirmation Modal -->
+<div class="fixed inset-0 z-50 bg-on-surface/40 backdrop-blur-sm hidden items-center justify-center p-space-md transition-opacity duration-300" id="signOutModal">
+<div class="w-full max-w-sm bg-surface-bright rounded-lg p-space-lg flex flex-col gap-space-md shadow-2xl">
+<div class="w-12 h-12 rounded-full bg-error-container/30 text-error flex items-center justify-center self-center">
+<span class="material-symbols-outlined text-headline-sm">logout</span>
+</div>
+<div class="flex flex-col items-center text-center gap-space-xs">
+<h5 class="font-headline-sm text-headline-sm text-on-surface font-bold">Sign Out?</h5>
+<p class="font-body-md text-body-md text-on-surface-variant">You will be signed out from Downtown Main Branch (BR-101). Unsaved logs will remain securely on device.</p>
+</div>
+<div class="flex gap-space-sm pt-space-xs">
+<button class="flex-1 h-12 rounded-full bg-surface text-on-surface font-label-lg font-semibold hover:bg-surface-dim transition-colors" onclick="dismissSignOutModal()">
+          Stay
+        </button>
+<button class="flex-1 h-12 rounded-full bg-error text-on-error font-label-lg font-semibold hover:opacity-95 transition-opacity" onclick="executeSignOut()">
+          Sign Out
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  function showToast(message) {
+    const toast = document.getElementById('toastNotification');
+    const toastMsg = document.getElementById('toastMsg');
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = message;
+    toast.classList.remove('hidden');
+    toast.classList.add('flex');
+    setTimeout(() => {
+      dismissToast();
+    }, 3200);
+  }
+
+  function dismissToast() {
+    const toast = document.getElementById('toastNotification');
+    if (toast) {
+      toast.classList.add('hidden');
+      toast.classList.remove('flex');
+    }
+  }
+
+  function triggerEditModal() {
+    const modal = document.getElementById('editModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function dismissEditModal() {
+    const modal = document.getElementById('editModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function saveProfile() {
+    dismissEditModal();
+    showToast('Profile information successfully updated!');
+  }
+
+  function confirmSignOut() {
+    const modal = document.getElementById('signOutModal');
+    if (modal) {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+  }
+
+  function dismissSignOutModal() {
+    const modal = document.getElementById('signOutModal');
+    if (modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  }
+
+  function executeSignOut() {
+    dismissSignOutModal();
+    showToast('Signing out... Returning to portal');
+  }
+
+  // Ensure bottom tab active state reflects Profile screen
+  (function activateNavTab() {
+    const links = document.querySelectorAll('nav a');
+    links.forEach(link => {
+      if (link.getAttribute('data-path') === 'user-profile') {
+        link.classList.remove('text-on-surface-variant');
+        link.classList.add('text-primary');
+        const icon = link.querySelector('.material-symbols-outlined');
+        if (icon) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+        }
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(7,31,29,0.05)]" data-active-classes="text-primary font-label-md"><div class="flex justify-around items-center h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-headline-sm">home</span><span class="font-label-sm text-label-sm">Home</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="inventory" href="#"><span class="material-symbols-outlined text-headline-sm">inventory_2</span><span class="font-label-sm text-label-sm">Inventory</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="donations" href="#"><span class="material-symbols-outlined text-headline-sm">volunteer_activism</span><span class="font-label-sm text-label-sm">Donations</span></a><a class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 text-on-surface-variant transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-headline-sm">bar_chart</span><span class="font-label-sm text-label-sm">Reports</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] min-h-[44px] gap-0.5 transition-colors text-primary font-label-md" data-path="user-profile" href="#"><span class="material-symbols-outlined text-headline-sm">account_circle</span><span class="font-label-sm text-label-sm">Profile</span></a></div></nav></body></html>

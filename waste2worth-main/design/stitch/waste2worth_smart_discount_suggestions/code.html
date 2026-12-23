@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #F5F8F5;
+      }
+      body {
+        overscroll-behavior: none;
+        min-height: max(844px, 100dvh);
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006951",
+            "primary-container": "#008467",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#f5fff8",
+            "secondary": "#116b57",
+            "secondary-container": "#a0efd6",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#196f5b",
+            "tertiary": "#984135",
+            "tertiary-container": "#b7584b",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "error": "#DC2626",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#F5F8F5",
+            "surface-dim": "#c6dfdc",
+            "surface-bright": "#e5fffb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#dff9f5",
+            "surface-container": "#d9f3ef",
+            "surface-container-high": "#d4edea",
+            "surface-container-highest": "#EAF5EF",
+            "on-surface": "#071f1d",
+            "on-surface-variant": "#819391",
+            "outline": "#DCE6E2",
+            "outline-variant": "#EAEFEA",
+            "inverse-surface": "#1e3432",
+            "inverse-on-surface": "#dcf6f2",
+            "inverse-primary": "#68dab6",
+            "primary-fixed": "#85f7d1",
+            "primary-fixed-dim": "#68dab6",
+            "on-primary-fixed": "#002117",
+            "on-primary-fixed-variant": "#00513e",
+            "secondary-fixed": "#a3f2d8",
+            "secondary-fixed-dim": "#87d6bd",
+            "on-secondary-fixed": "#002018",
+            "on-secondary-fixed-variant": "#005140",
+            "tertiary-fixed": "#ffdad5",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#400101",
+            "on-tertiary-fixed-variant": "#7c2c23",
+            "background": "#e5fffb",
+            "on-background": "#071f1d",
+            "surface-variant": "#cee8e4",
+            "surface-tint": "#006c53"
+          },
+          borderRadius: {
+            DEFAULT: "1rem",
+            lg: "2rem",
+            xl: "3rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "margin-desktop": "2rem"
+          },
+          fontFamily: {
+            "body-sm": ["Epilogue"],
+            "body-md": ["Epilogue"],
+            "body-lg": ["Epilogue"],
+            "label-sm": ["Epilogue"],
+            "label-md": ["Epilogue"],
+            "label-lg": ["Epilogue"],
+            "title-md": ["Epilogue"],
+            "title-lg": ["Epilogue"],
+            "headline-sm": ["Epilogue"],
+            "headline-md": ["Epilogue"],
+            "headline-lg": ["Epilogue"]
+          },
+          fontSize: {
+            "label-sm": ["11px", { lineHeight: "14px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+            "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "headline-sm": ["20px", { lineHeight: "26px", fontWeight: "700" }],
+            "headline-md": ["22px", { lineHeight: "28px", fontWeight: "700" }],
+            "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen antialiased selection:bg-secondary-fixed">
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 px-gutter flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0 flex-1">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest shadow-[0_2px_8px_rgba(16,39,37,0.06)] flex items-center justify-center p-1 flex-shrink-0">
+<img alt="Waste2Worth official logo" class="h-full w-full object-contain rounded-full" src="https://lh3.googleusercontent.com/aida/ALJJyrBqFPKN1TvDvBL7jsXUDuJgU_tXO3TYYko8q8gHwywl-_jQ2nPSjrb3N5bcBnmQBoFm-WqsA7v9f2JzNl2GQtwKABxe4ykgCSnJ5x9_SVT30reZ6L3n7ja8qth5pXo6MSPmJzXeJmM7aDqd8yMbCasAp0NuCupDjphroqSKU5ORrJmq6n3zGaZyocDrIVbeXL-7jdnUE1hy3XNuD8E6c_HkwjAOEw8DEGeC6p3C5Q">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Waste2Worth</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-[10px]">Hub #042</span>
+</div>
+<h1 class="font-title-md text-title-md text-on-surface truncate leading-tight">Smart Discount Suggestions</h1>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+<button aria-label="Staff Profile" class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm text-on-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface">
+<div class="flex flex-col w-full px-3 pb-4 gap-2.5"><div class="flex items-center justify-between pt-1"><button class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest shadow-sm text-left" type="button"><span class="material-symbols-outlined text-primary text-[16px]">storefront</span><span class="font-label-sm text-label-sm text-on-surface">Downtown Main</span><span class="material-symbols-outlined text-on-surface-variant text-[14px]">expand_more</span></button><div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-[11px]"><span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span><span>Live AI Pricing</span></div></div><div class="bg-gradient-to-br from-surface-container-lowest to-surface-container-highest rounded-xl p-2.5 shadow-sm flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-[16px]">bolt</span></div><div class="min-w-0"><h2 class="font-label-md text-label-md text-on-surface font-bold truncate">Smart Discount Suggestions</h2><p class="font-body-sm text-[11px] text-on-surface-variant truncate">4 batches expiring • Save <strong class="text-primary font-semibold">68 kg</strong> waste</p></div></div><span class="px-2 py-0.5 rounded-full bg-surface-container-lowest shadow-sm text-primary font-label-sm text-[11px] font-bold flex-shrink-0">4 Active</span></div><div class="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar"><button class="filter-btn active flex items-center gap-1 px-2.5 py-1 rounded-full bg-primary text-on-primary font-label-sm text-label-sm shadow-sm whitespace-nowrap" data-filter="all"><span>All</span><span class="px-1 py-0.2 rounded-full bg-on-primary/20 text-on-primary text-[10px]">4</span></button><button class="filter-btn flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm whitespace-nowrap" data-filter="pending"><span>Pending</span><span class="px-1 py-0.2 rounded-full bg-surface-container-highest text-secondary text-[10px]">2</span></button><button class="filter-btn flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm whitespace-nowrap" data-filter="approved"><span>Approved</span><span class="px-1 py-0.2 rounded-full bg-surface-container-highest text-secondary text-[10px]">1</span></button><button class="filter-btn flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-lowest text-on-surface font-label-sm text-label-sm shadow-sm whitespace-nowrap" data-filter="rejected"><span>Rejected</span><span class="px-1 py-0.2 rounded-full bg-surface-container-highest text-secondary text-[10px]">1</span></button></div><div class="flex flex-col gap-2.5" id="suggestion-cards"><div class="suggestion-card bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col gap-2 transition-transform" data-status="pending"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0"><img class="w-full h-full object-cover" data-alt="Vibrant organic fresh assorted vegetables" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsMNGD2kEIACoZ8u8A847JAYJAJy2Vvwq8MkPHU3Wypy0udwpTVPCqhs_65_9juqb9kKQjupL5mkWSCleHN-AQa0YcFdIn_Ng1QeJe4YmxG_5fZin2rEh_F9PR0keR1zpu-7c9JECBA04QD-kWN1P-b54OL3TwPDYcDVdlPkL3xRIlhlmP1El2ImUJb8pxCm1zMnWl1EaN4hyiArtr1C-CvcODO6ZoF2Rq9G9mMg"></div><div class="min-w-0"><div class="flex items-center gap-1"><span class="font-label-sm text-[10px] font-bold text-secondary uppercase">Fresh Vegetables</span><span class="text-on-surface-variant text-[10px]">•</span><span class="font-label-sm text-[10px] text-on-surface-variant">#VEG-2026-014</span></div><h3 class="font-label-md text-label-md text-on-surface font-bold truncate">Organic Farm Salad Greens</h3></div></div><span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-[10px] font-semibold whitespace-nowrap">Pending</span></div><div class="flex items-center justify-between bg-surface-container-highest/60 px-2.5 py-1.5 rounded-lg"><div class="inline-flex items-center gap-1 text-error font-label-sm text-[11px]"><span class="material-symbols-outlined text-[14px]">hourglass_top</span><span>18 hrs left</span></div><div class="flex items-center gap-2"><span class="font-body-sm text-[11px] text-on-surface-variant line-through">100 EGP</span><span class="font-label-md text-label-md text-primary font-bold">80 EGP</span><span class="px-1 py-0.2 rounded bg-primary text-on-primary font-label-sm text-[10px] font-bold">20% OFF</span></div></div><div class="flex items-center gap-1.5 pt-0.5"><button class="action-approve flex-1 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[16px]">check_circle</span><span>Approve</span></button><button class="action-reject flex-1 h-8 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[16px]">close</span><span>Reject</span></button><button class="h-8 w-8 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center flex-shrink-0" title="Review Batch Details" type="button"><span class="material-symbols-outlined text-[16px]">info</span></button></div></div><div class="suggestion-card bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col gap-2 transition-transform" data-status="pending"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0"><img class="w-full h-full object-cover" data-alt="Artisanal French butter croissants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAImvhj8G4RDHRRxAW7xNa5-L1-bC7rDODEOrHcgBVdxxi-JrZ7Q5guH9aqqoINXWxaq6EGYL7DNtP2P5TogDMUDLf1dEdcdI11_Mx5wjUyp9jP1SGXM5qbepWdCGkm8SVGOUWy-3LrC8sVF2CYliq_JKY2XhWCRpuh6BxgVDuX2KTseGgfVy3PN36Xqvxwp_gz4AdPPRCuWwzyQ_sm0A8WjV_8hjQUj1qajCZnJg"></div><div class="min-w-0"><div class="flex items-center gap-1"><span class="font-label-sm text-[10px] font-bold text-secondary uppercase">Bakery &amp; Pastries</span><span class="text-on-surface-variant text-[10px]">•</span><span class="font-label-sm text-[10px] text-on-surface-variant">#BAK-2026-088</span></div><h3 class="font-label-md text-label-md text-on-surface font-bold truncate">Artisan Butter Croissants (4x)</h3></div></div><span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-tertiary-container/15 text-tertiary font-label-sm text-[10px] font-semibold whitespace-nowrap">Pending</span></div><div class="flex items-center justify-between bg-surface-container-highest/60 px-2.5 py-1.5 rounded-lg"><div class="inline-flex items-center gap-1 text-on-tertiary-fixed-variant font-label-sm text-[11px]"><span class="material-symbols-outlined text-[14px]">schedule</span><span>24 hrs left</span></div><div class="flex items-center gap-2"><span class="font-body-sm text-[11px] text-on-surface-variant line-through">45 EGP</span><span class="font-label-md text-label-md text-primary font-bold">31.50 EGP</span><span class="px-1 py-0.2 rounded bg-primary text-on-primary font-label-sm text-[10px] font-bold">30% OFF</span></div></div><div class="flex items-center gap-1.5 pt-0.5"><button class="action-approve flex-1 h-8 rounded-full bg-primary text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 shadow-sm active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[16px]">check_circle</span><span>Approve</span></button><button class="action-reject flex-1 h-8 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 active:scale-95 transition-transform" type="button"><span class="material-symbols-outlined text-[16px]">close</span><span>Reject</span></button><button class="h-8 w-8 rounded-full bg-surface-container-low text-on-surface-variant flex items-center justify-center flex-shrink-0" title="Review Batch Details" type="button"><span class="material-symbols-outlined text-[16px]">info</span></button></div></div><div class="suggestion-card bg-surface-container-lowest rounded-xl p-3 shadow-sm flex flex-col gap-2 transition-transform" data-status="approved"><div class="flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0 flex-1"><div class="w-10 h-10 rounded-lg bg-surface-container-highest overflow-hidden flex-shrink-0"><img class="w-full h-full object-cover" data-alt="Chilled bottles of Greek yogurt" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeb4FyyBSz1sJIA_uPStL2Kz3qNikaLNMJvfoVawK0fuxM9A7FH9sP57z75yjni4td81KGHWPi62ymrGWhrlNpRaTth70-YeuC_xLuyv6_5MP11O5sHBsg6jjPy5pC8wLZbTufG0bduOw7EOGu_HsBEcr8gFpzK8Mh7AM0BDklGnQbdtF1O4jZdV7PdW2Xmg-LyWx1pSmUL3vzXzLQ36Jw4i4fMf8rwnyeTYOXHQ"></div><div class="min-w-0"><div class="flex items-center gap-1"><span class="font-label-sm text-[10px] font-bold text-secondary uppercase">Dairy &amp; Yogurt</span><span class="text-on-surface-variant text-[10px]">•</span><span class="font-label-sm text-[10px] text-on-surface-variant">#DAI-2026-042</span></div><h3 class="font-label-md text-label-md text-on-surface font-bold truncate">Greek Yogurt Tub (1kg)</h3></div></div><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-[10px] font-bold whitespace-nowrap"><span class="material-symbols-outlined text-[12px]">storefront</span><span>Live on Shelf</span></span></div><div class="flex items-center justify-between bg-surface-container-highest/60 px-2.5 py-1.5 rounded-lg"><div class="inline-flex items-center gap-1 text-on-surface-variant font-label-sm text-[11px]"><span class="material-symbols-outlined text-[14px]">av_timer</span><span>36 hrs left</span></div><div class="flex items-center gap-2"><span class="font-body-sm text-[11px] text-on-surface-variant line-through">60 EGP</span><span class="font-label-md text-label-md text-primary font-bold">45 EGP</span><span class="px-1 py-0.2 rounded bg-primary text-on-primary font-label-sm text-[10px] font-bold">25% OFF</span></div></div><div class="flex items-center justify-between pt-0.5"><div class="flex items-center gap-1 text-secondary font-label-sm text-[11px]"><span class="material-symbols-outlined text-[14px]">verified</span><span>QR Active</span></div><button class="h-8 px-3 rounded-full bg-surface-container-highest text-on-surface font-label-sm text-label-sm font-semibold flex items-center gap-1 hover:bg-surface-container transition-colors" type="button"><span class="material-symbols-outlined text-[14px]">tune</span><span>Manage</span></button></div></div></div><button class="w-full py-2.5 rounded-xl border border-dashed border-outline text-secondary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-highest/40 transition-colors" type="button"><span class="material-symbols-outlined text-[16px]">expand_more</span><span>View All Suggestions (4)</span></button><div class="p-2.5 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-between gap-2"><div class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-primary text-[18px] flex-shrink-0">shield</span><p class="font-body-sm text-[11px] text-on-surface-variant truncate"><strong class="text-on-surface font-medium">Compliance:</strong> Manual branch review required before POS sync.</p></div></div><div class="p-2.5 rounded-xl bg-secondary text-on-secondary shadow-sm flex items-center justify-between"><div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded-lg bg-on-secondary/15 flex items-center justify-center flex-shrink-0"><span class="material-symbols-outlined text-on-secondary text-[16px]">recycling</span></div><div><span class="font-label-sm text-[10px] text-on-secondary/80 block uppercase tracking-wide">Potential Hub Impact</span><div class="flex items-center gap-1.5 text-label-sm font-bold"><span>68 kg Saved</span><span>•</span><span>~450 EGP Recovered</span></div></div></div><button class="h-7 w-7 rounded-full bg-on-secondary/15 flex items-center justify-center active:scale-95 transition-transform"><span class="material-symbols-outlined text-[16px]">arrow_forward</span></button></div></div>
+<script>
+  // Simple filter switching interaction
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.suggestion-card');
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => {
+        b.classList.remove('bg-primary', 'text-on-primary', 'active');
+        b.classList.add('bg-surface-container-lowest', 'text-on-surface');
+      });
+      btn.classList.add('bg-primary', 'text-on-primary', 'active');
+      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface');
+
+      const filter = btn.getAttribute('data-filter');
+      cards.forEach(card => {
+        if (filter === 'all' || card.getAttribute('data-status') === filter) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  // Inline approval interaction feedback
+  document.querySelectorAll('.action-approve').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const parent = this.closest('.suggestion-card');
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px]">done_all</span><span>Approved!</span>';
+      this.classList.replace('bg-primary', 'bg-secondary');
+      setTimeout(() => {
+        parent.setAttribute('data-status', 'approved');
+      }, 400);
+    });
+  });
+
+  document.querySelectorAll('.action-reject').forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const parent = this.closest('.suggestion-card');
+      parent.style.opacity = '0.5';
+      this.textContent = 'Queued to Donate';
+      setTimeout(() => {
+        parent.setAttribute('data-status', 'rejected');
+      }, 400);
+    });
+  });
+</script>
+</main>
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(16,39,37,0.06)]" data-active-classes="text-primary font-label-md font-semibold">
+<div class="h-16 px-space-xs flex items-center justify-around">
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="inventory" href="#">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="donations" href="#">
+<span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
+<span class="font-label-sm text-label-sm">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="reports" href="#">
+<span class="material-symbols-outlined text-[22px]">query_stats</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="profile" href="#">
+<span class="material-symbols-outlined text-[22px]">store</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+
+
+</body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@100..900&display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed-variant": "#00513e", "outline-variant": "#EAEFEA", "tertiary-container": "#b7584b", "inverse-primary": "#68dab6", "surface-bright": "#FFFFFF", "surface-tint": "#006c53", "surface": "#F5F8F5", "surface-container-high": "#d4edea", "primary": "#006951", "tertiary-fixed-dim": "#ffb4a9", "on-primary": "#ffffff", "tertiary-fixed": "#ffdad5", "outline": "#DCE6E2", "on-secondary-container": "#196f5b", "surface-dim": "#E5EBE8", "surface-container-highest": "#EAF5EF", "on-primary-container": "#f5fff8", "on-secondary": "#ffffff", "on-surface-variant": "#3d4944", "surface-variant": "#cee8e4", "tertiary": "#984135", "surface-container": "#d9f3ef", "secondary-fixed": "#a3f2d8", "on-surface": "#071f1d", "primary-fixed-dim": "#68dab6", "inverse-on-surface": "#dcf6f2", "on-error": "#ffffff", "primary-container": "#008467", "on-primary-fixed": "#002117", "primary-fixed": "#85f7d1", "inverse-surface": "#1e3432", "on-tertiary-fixed": "#400101", "secondary": "#116b57", "secondary-fixed-dim": "#87d6bd", "error": "#DC2626", "on-tertiary-fixed-variant": "#7c2c23", "on-secondary-fixed-variant": "#005140", "on-error-container": "#93000a", "error-container": "#ffdad6", "surface-container-lowest": "#ffffff", "on-background": "#071f1d", "on-tertiary": "#ffffff", "background": "#e5fffb", "secondary-container": "#a0efd6", "surface-container-low": "#dff9f5", "on-tertiary-container": "#fffbff", "on-secondary-fixed": "#002018" }, "borderRadius": { "DEFAULT": "1rem", "lg": "2rem", "xl": "3rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-desktop": "1.5rem", "margin": "1rem", "space-xl": "2rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "gutter": "1rem", "space-sm": "0.5rem", "space-md": "1rem" }, "fontFamily": { "title-lg": ["Epilogue"], "body-sm": ["Epilogue"], "headline-sm": ["Epilogue"], "body-lg": ["Epilogue"], "headline-lg": ["Epilogue"], "body-md": ["Epilogue"], "label-sm": ["Epilogue"], "label-md": ["Epilogue"], "headline-md": ["Epilogue"], "label-lg": ["Epilogue"], "title-md": ["Epilogue"] }, "fontSize": { "title-lg": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-sm": ["20px", {"lineHeight": "26px", "fontWeight": "700"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "headline-lg": ["28px", {"lineHeight": "36px", "fontWeight": "700"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-sm": ["11px", {"lineHeight": "14px", "fontWeight": "600"}], "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "700"}], "label-lg": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "title-md": ["16px", {"lineHeight": "22px", "fontWeight": "600"}] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface flex flex-col antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl pt-safe shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Go back" class="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center rounded-full text-on-surface hover:text-primary transition-colors" onclick="history.back()"><span class="material-symbols-outlined">arrow_back</span></button><h1 class="font-title-lg text-title-lg text-on-surface">Add Staff Member</h1></div><div class="flex items-center gap-space-sm"><img alt="Profile" class="w-8 h-8 rounded-full object-cover ring-1 ring-outline" src="https://lh3.googleusercontent.com/aida/ALJJyrAZRJ3H9XycIaslNAIR33ngpNW7LCj1n_op3ntQmZPNU8Vs-3hnKJvq4npiKxRMnNDJi0pWwm5Qt3expXE9CY59iKK9yB9uwPq3YbOpOWYyIw8jGGzDjMXHM12C3zK0RWxpDTy0F1VJym9bx6wFC1zg-fC2xU-jJ-XILh-U0oqdiMpKjZWbY2OOkX95EkPWC47gjlgqXWaPrqqthmirVXRoGmnP730oiS7QtAMz3ufPC3Fz2fl2DIB3cw"/></div></div></header><main class="flex flex-col relative w-full pt-16 pb-safe bg-surface min-h-screen"><div class="flex flex-col w-full px-gutter pb-space-xl">
+<!-- Sub-navigation context -->
+<div class="flex items-center justify-between py-space-sm">
+<button class="inline-flex items-center gap-1.5 text-primary hover:text-primary-container transition-colors py-1" onclick="history.back()" type="button">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+<span class="font-label-md text-label-md">Back to Staff List</span>
+</button>
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-label-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+      Branch Ops
+    </span>
+</div>
+<!-- Screen Heading -->
+<div class="mt-1 mb-space-md">
+<h2 class="font-headline-md text-headline-md text-on-surface">Add Staff Member</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-0.5">Assign team member to branch operations.</p>
+</div>
+<!-- Compact Form Card -->
+<form class="bg-surface-bright rounded-lg shadow-sm p-5 flex flex-col gap-4" id="staff-form" onsubmit="event.preventDefault();">
+<!-- 1. Linked User Selection / User ID -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface flex items-center justify-between" for="user-id">
+<span>Link Existing User / User ID</span>
+<span class="text-secondary font-label-sm text-label-sm">Required</span>
+</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">account_circle</span>
+<select class="w-full h-[48px] pl-10 pr-9 bg-surface text-on-surface font-body-md text-body-md rounded-DEFAULT appearance-none focus:outline-none focus:bg-surface-bright focus:shadow-[0_0_0_2px_#006951] transition-all" id="user-id">
+<option selected="" value="USR-2026-088">USR-2026-088 • Omar Sherif (omar.s@cairoharvest.eg)</option>
+<option value="USR-2026-092">USR-2026-092 • Nouran Galal (nouran.g@cairoharvest.eg)</option>
+<option value="USR-2026-104">USR-2026-104 • Tarek Mansour (tarek.m@cairoharvest.eg)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- 2. Staff Full Name Input -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="full-name">Staff Full Name</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">badge</span>
+<input class="w-full h-[48px] pl-10 pr-4 bg-surface text-on-surface font-body-md text-body-md rounded-DEFAULT placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-bright focus:shadow-[0_0_0_2px_#006951] transition-all" id="full-name" placeholder="Enter full legal name" type="text" value="Omar Sherif"/>
+</div>
+</div>
+<!-- 3. Job Title Input / Dropdown -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="job-title">Job Title</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">assignment_ind</span>
+<select class="w-full h-[48px] pl-10 pr-9 bg-surface text-on-surface font-body-md text-body-md rounded-DEFAULT appearance-none focus:outline-none focus:bg-surface-bright focus:shadow-[0_0_0_2px_#006951] transition-all" id="job-title">
+<option selected="" value="Food Safety & Quality Inspector">Food Safety & Quality Inspector</option>
+<option value="Inventory Supervisor">Inventory Supervisor</option>
+<option value="Dispatch Coordinator">Dispatch Coordinator</option>
+<option value="Cold Chain Operator">Cold Chain Operator</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- 4. Contact Phone -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="phone">Contact Phone</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">call</span>
+<input class="w-full h-[48px] pl-10 pr-4 bg-surface text-on-surface font-body-md text-body-md rounded-DEFAULT placeholder:text-on-surface-variant/60 focus:outline-none focus:bg-surface-bright focus:shadow-[0_0_0_2px_#006951] transition-all" id="phone" placeholder="+20 1xx xxx xxxx" type="tel" value="+20 105 889 4123"/>
+</div>
+</div>
+<!-- 5. Assigned Branch Selection (Branch ID + BName) -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface" for="branch-id">Assigned Branch (Branch ID)</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant pointer-events-none text-[20px]">storefront</span>
+<select class="w-full h-[48px] pl-10 pr-9 bg-surface text-on-surface font-body-md text-body-md rounded-DEFAULT appearance-none focus:outline-none focus:bg-surface-bright focus:shadow-[0_0_0_2px_#006951] transition-all" id="branch-id">
+<option selected="" value="BR-101">Downtown Main Branch (BID: BR-101)</option>
+<option value="BR-102">Zamalek Recovery Hub (BID: BR-102)</option>
+<option value="BR-103">New Cairo Logistics Depo (BID: BR-103)</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+<!-- 6. Employment Status Segmented Control -->
+<div class="flex flex-col gap-1.5">
+<label class="font-label-md text-label-md text-on-surface">Employment Status</label>
+<div class="grid grid-cols-3 gap-1.5 p-1 bg-surface rounded-full" id="status-group">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="employment_status" type="radio" value="Active"/>
+<span class="flex items-center justify-center py-2 px-2 rounded-full font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all shadow-none peer-checked:shadow-sm">
+            Active
+          </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="employment_status" type="radio" value="On Leave"/>
+<span class="flex items-center justify-center py-2 px-2 rounded-full font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all shadow-none peer-checked:shadow-sm">
+            On Leave
+          </span>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="employment_status" type="radio" value="Inactive"/>
+<span class="flex items-center justify-center py-2 px-2 rounded-full font-label-md text-label-md text-on-surface-variant peer-checked:bg-primary peer-checked:text-on-primary transition-all shadow-none peer-checked:shadow-sm">
+            Inactive
+          </span>
+</label>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex flex-col gap-2.5 pt-2">
+<button class="w-full h-[50px] bg-primary hover:bg-primary-container active:scale-[0.99] text-on-primary font-title-md text-title-md rounded-full shadow-md transition-all flex items-center justify-center gap-2" id="save-btn" type="submit">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span>Save Staff Member</span>
+</button>
+<button class="w-full h-[46px] bg-surface hover:bg-surface-dim active:scale-[0.99] text-on-surface font-title-md text-title-md rounded-full transition-all flex items-center justify-center" onclick="history.back()" type="button">
+        Cancel
+      </button>
+</div>
+</form>
+<!-- Live Record Summary Preview -->
+<div class="mt-4 p-3.5 bg-surface-container-highest rounded-DEFAULT flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Auto-assigned Staff ID: <span class="text-primary font-bold">STF-2026-441</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">Linked to verified Cairo Harvest network credentials</p>
+</div>
+</div>
+</div>
+<script>
+  // Simple micro-interaction for successful form submission
+  document.getElementById('staff-form').addEventListener('submit', function() {
+    const saveBtn = document.getElementById('save-btn');
+    const originalText = saveBtn.innerHTML;
+    saveBtn.disabled = true;
+    saveBtn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[20px]">progress_activity</span><span>Saving Record...</span>';
+    
+    setTimeout(() => {
+      saveBtn.innerHTML = '<span class="material-symbols-outlined text-[20px]">done</span><span>Saved Successfully</span>';
+      saveBtn.classList.replace('bg-primary', 'bg-primary-container');
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalText;
+        saveBtn.classList.replace('bg-primary-container', 'bg-primary');
+      }, 1600);
+    }, 600);
+  });
+</script></main></body></html>

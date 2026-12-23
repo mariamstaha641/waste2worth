@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: Cairo; src: url('Cairo.ttf'); font-weight: 200 1000; }
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:1080px; height:1920px; overflow:hidden; background:#0b3b33; font-family: Cairo, sans-serif; }
+#stage { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.bg { position:absolute; inset:0; }
+.layer { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; opacity:0; }
+.big { font-size:118px; font-weight:900; line-height:1.15; color:#fff; }
+.mid { font-size:76px; font-weight:800; line-height:1.3; color:#fff; }
+.small { font-size:42px; font-weight:600; color:#bfe9de; }
+.green { color:#8cd8c6; } .orange { color:#ffbb8c; } .dark { color:#002116; }
+.blob { position:absolute; border-radius:50%; filter: blur(2px); }
+.phone { position:absolute; left:50%; width:620px; height:1180px; margin-left:-310px; top:520px; border-radius:72px; background:#f4fff9;
+         box-shadow: 0 40px 120px rgba(0,0,0,.45), 0 0 0 16px #10251f; overflow:hidden; direction:rtl; }
+.notch { position:absolute; top:18px; left:50%; width:170px; height:38px; margin-left:-85px; background:#10251f; border-radius:20px; }
+.appbar { position:absolute; top:80px; right:36px; left:36px; display:flex; align-items:center; gap:14px; font-weight:800; font-size:34px; color:#002116; }
+.appbar img { width:62px; }
+.card { position:absolute; right:32px; left:32px; background:#fff; border-radius:30px; padding:26px 28px; box-shadow:0 8px 30px rgba(21,106,92,.15);
+        border:2px solid #dcefe7; text-align:right; }
+.chip { display:inline-block; padding:6px 18px; border-radius:30px; font-weight:800; font-size:26px; }
+.bubble { position:absolute; max-width:470px; padding:22px 28px; border-radius:30px; font-size:34px; font-weight:700; line-height:1.4; }
+.caption { position:absolute; left:60px; right:60px; text-align:center; color:#fff; font-weight:900; font-size:72px; line-height:1.25; top:170px; }
+.sub { position:absolute; left:60px; right:60px; text-align:center; color:#bfe9de; font-weight:700; font-size:40px; top:400px; }
+.bar { position:absolute; bottom:0; width:64px; border-radius:16px 16px 0 0; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="bg" id="bg"></div>
+  <div class="blob" id="b1" style="width:700px;height:700px;background:#156a5c;opacity:.55;left:-250px;top:-150px"></div>
+  <div class="blob" id="b2" style="width:600px;height:600px;background:#8e4e18;opacity:.35;right:-220px;bottom:-120px"></div>
+
+  <!-- S1 problem -->
+  <div class="layer" id="s1">
+    <div class="mid" id="s1a">كل يوم…</div>
+    <div class="big" id="s1b" style="margin-top:20px">أكل كتير<br><span class="orange">بيترمي</span></div>
+    <div id="s1c" style="font-size:230px;margin-top:40px">🗑️</div>
+  </div>
+
+  <!-- S2 stat -->
+  <div class="layer" id="s2">
+    <div style="font-size:330px;font-weight:1000;color:#ffbb8c;line-height:1" id="s2num">70%</div>
+    <div class="mid" style="margin-top:30px;padding:0 80px" id="s2t">من الناس بيرموا أكل<br>كل أسبوع</div>
+    <div class="small" style="margin-top:50px" id="s2s">من استبيان Waste2Worth على 80 شخص</div>
+  </div>
+
+  <!-- S3 question -->
+  <div class="layer" id="s3">
+    <div class="mid" id="s3a">طب لو قلنالك</div>
+    <div class="big green" id="s3b" style="margin-top:10px">فيه حل؟ 🤔</div>
+  </div>
+
+  <!-- S4 logo reveal -->
+  <div class="layer" id="s4">
+    <div id="s4logo" style="width:520px;height:520px;border-radius:50%;background:#f4fff9;display:flex;align-items:center;justify-content:center;box-shadow:0 30px 90px rgba(0,0,0,.35)">
+      <img src="logo_mark.png" style="width:400px">
+    </div>
+    <div class="big" id="s4name" style="margin-top:60px;direction:ltr">Waste<span class="green">2</span>Worth</div>
+    <div class="mid" id="s4tag" style="font-size:62px;margin-top:10px">حوّل الأكل اللي بيترمي <span class="green">لقيمة</span></div>
+  </div>
+
+  <!-- S5-S8 phone features -->
+  <div class="layer" id="sp" style="justify-content:flex-start">
+    <div class="caption" id="cap"></div>
+    <div class="sub" id="subcap"></div>
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="appbar"><img src="logo_mark.png"><span id="apptitle">تنبيهات الصلاحية</span></div>
+
+      <!-- F1 expiry -->
+      <div id="f1">
+        <div class="card" style="top:190px;border-right:10px solid #ba1a1a" id="f1a">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:38px;font-weight:900;color:#002116">🧀 جبنة بيضا</div><div style="font-size:26px;color:#3f4946">12 كيلو في المخزن</div></div>
+            <span class="chip" style="background:#ffdad6;color:#ba1a1a">فاضل يومين</span>
+          </div>
+          <div style="margin-top:18px;background:#fdeceb;border-radius:18px;padding:12px 18px;font-size:26px;color:#ba1a1a;font-weight:800">✨ توقع الهدر: عالي – اعمل عليها خصم</div>
+        </div>
+        <div class="card" style="top:500px;border-right:10px solid #8e4e18" id="f1b">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:38px;font-weight:900;color:#002116">🥛 لبن فريش</div><div style="font-size:26px;color:#3f4946">20 لتر في المخزن</div></div>
+            <span class="chip" style="background:#ffe7d6;color:#8e4e18">فاضل 4 أيام</span>
+          </div>
+        </div>
+        <div class="card" style="top:730px;border-right:10px solid #156a5c" id="f1c">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div><div style="font-size:38px;font-weight:900;color:#002116">🍅 طماطم</div><div style="font-size:26px;color:#3f4946">35 كيلو في المخزن</div></div>
+            <span class="chip" style="background:#e3f4ee;color:#156a5c">فاضل 6 أيام</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- F2 forecast -->
+      <div id="f2" style="opacity:0">
+        <div class="card" style="top:190px;height:520px">
+          <div style="font-size:32px;font-weight:900;color:#002116">توقع الطلب – الأسبوع الجاي</div>
+          <div style="position:relative;height:380px;margin-top:20px;display:flex;align-items:flex-end;justify-content:space-around" id="bars"></div>
+        </div>
+        <div class="card" style="top:750px;background:#156a5c;border:none;text-align:center" id="f2stat">
+          <div style="font-size:30px;color:#bfe9de;font-weight:700">تحضير زيادة أقل بـ</div>
+          <div style="font-size:110px;color:#fff;font-weight:1000;line-height:1.1" id="f2num">32%</div>
+        </div>
+      </div>
+
+      <!-- F3 donation -->
+      <div id="f3" style="opacity:0">
+        <div class="card" style="top:190px">
+          <div style="font-size:32px;font-weight:900;color:#156a5c">✨ أنسب جمعية ليك</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px">
+            <div><div style="font-size:38px;font-weight:900;color:#002116">جمعية الأمل</div><div style="font-size:26px;color:#3f4946">على بعد 2.4 كم · 300 مستفيد</div></div>
+            <span class="chip" style="background:#e3f4ee;color:#156a5c">مناسبة 92%</span>
+          </div>
+        </div>
+        <div style="position:absolute;top:520px;left:0;right:0;height:300px">
+          <div style="position:absolute;right:40px;top:90px;font-size:90px">🏪</div>
+          <div style="position:absolute;left:40px;top:90px;font-size:90px">🏠</div>
+          <div style="position:absolute;right:150px;left:150px;top:150px;border-top:8px dashed #8cd8c6"></div>
+          <div style="position:absolute;top:60px;font-size:110px" id="truck">🚚</div>
+        </div>
+        <div class="card" style="top:880px;text-align:center" id="f3ok">
+          <div style="font-size:40px;font-weight:900;color:#156a5c">✅ التبرع وصل</div>
+          <div style="font-size:26px;color:#3f4946">بعد فحص سلامة الأكل</div>
+        </div>
+      </div>
+
+      <!-- F4 chef chat -->
+      <div id="f4" style="opacity:0">
+        <div class="bubble" style="top:200px;left:30px;background:#156a5c;color:#fff" id="u1">عندي بيض وطماطم وجبنة 🥚🍅🧀</div>
+        <div class="bubble" style="top:360px;right:30px;background:#fff;color:#002116;border:2px solid #dcefe7" id="r1">دي أكلات تقدر تعملها 👩‍🍳</div>
+        <div class="card" style="top:500px" id="r2">
+          <div style="font-size:34px;font-weight:900;color:#002116;direction:ltr;text-align:left">Three Cheese Omelet</div>
+          <div style="margin-top:10px"><span class="chip" style="background:#ffe7d6;color:#8e4e18">⏱ 15 دقيقة</span> <span class="chip" style="background:#e3f4ee;color:#156a5c">عندك 100%</span></div>
+        </div>
+        <div class="card" style="top:720px" id="r3">
+          <div style="font-size:34px;font-weight:900;color:#002116;direction:ltr;text-align:left">Classic Egyptian Omelette</div>
+          <div style="margin-top:10px"><span class="chip" style="background:#ffe7d6;color:#8e4e18">⏱ 15 دقيقة</span> <span class="chip" style="background:#fdeceb;color:#ba1a1a">ناقصك: بصل</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- S9 CTA -->
+  <div class="layer" id="s9">
+    <img src="logo_mark.png" style="width:330px" id="s9logo">
+    <div class="big" style="margin-top:30px;direction:ltr" id="s9name">Waste<span class="green">2</span>Worth</div>
+    <div class="mid" style="font-size:66px;margin-top:40px" id="s9a">متخليش الأكل يترمي…</div>
+    <div class="mid green" style="font-size:80px" id="s9b">خلّيه يفرق 💚</div>
+    <div id="s9c" style="margin-top:80px;background:#8cd8c6;color:#002116;font-weight:900;font-size:50px;padding:26px 60px;border-radius:60px">نزّل الأبلكيشن دلوقتي</div>
+    <div class="small" style="margin-top:36px;direction:ltr;font-size:38px" id="s9d">2nsary.github.io/waste2worth</div>
+  </div>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const clamp = (x, a=0, b=1) => Math.min(b, Math.max(a, x));
+const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = (x) => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const back = (x) => { x = clamp(x); const c1 = 1.70158, c3 = c1 + 1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+// progress of an element appearing at time a over d seconds
+const p = (t, a, d=.5) => clamp((t - a) / d);
+function show(el, t, a, b, {dy=60, scale=false, fade=.35}={}) {
+  // in at a, out at b
+  const i = easeOut(p(t, a, .55)), o = 1 - easeInOut(p(t, b - fade, fade));
+  const v = Math.min(i, o);
+  el.style.opacity = v;
+  el.style.transform = scale ? `scale(${.6 + .4*back(p(t, a, .6))})` : `translateY(${(1 - i) * dy}px)`;
+}
+function layer(id, t, a, b) { const v = Math.min(easeOut(p(t, a, .3)), 1 - easeInOut(p(t, b - .3, .3))); $(id).style.opacity = v; $(id).style.display = v > 0.001 ? 'flex' : 'none'; return t >= a - .05 && t <= b + .05; }
+
+// bars for the forecast
+const vals = [62, 80, 55, 90, 70, 98, 75], days = ['سبت','حد','اتنين','تلات','أربع','خميس','جمعة'];
+$('bars').innerHTML = vals.map((v, i) => `<div style="display:flex;flex-direction:column;align-items:center;gap:8px"><div class="bar-v" style="width:52px;border-radius:14px 14px 0 0;background:${i===5?'#8e4e18':'#156a5c'};height:0px" data-v="${v}"></div><div style="font-size:20px;color:#3f4946;font-weight:700">${days[i]}</div></div>`).join('');
+
+window.render = (t) => {
+  // background drift
+  $('b1').style.transform = `translate(${Math.sin(t*.4)*60}px, ${Math.cos(t*.3)*50}px)`;
+  $('b2').style.transform = `translate(${Math.cos(t*.35)*60}px, ${Math.sin(t*.45)*40}px)`;
+  const bgLight = clamp((t - 12.4) / .5) * (1 - clamp((t - 31.6)/.5));
+  $('bg').style.background = `linear-gradient(160deg, ${bgLight ? '#156a5c' : '#0b3b33'} 0%, #0b3b33 100%)`;
+
+  // S1 0-4
+  if (layer('s1', t, 0, 4)) {
+    show($('s1a'), t, .2, 4); show($('s1b'), t, .8, 4); show($('s1c'), t, 1.6, 4, {scale:true});
+    $('s1c').style.transform += ` rotate(${Math.sin(t*6)*6*clamp(t-1.6)}deg)`;
+  }
+  // S2 4-9
+  if (layer('s2', t, 4, 9)) {
+    const n = Math.round(70 * easeOut(p(t, 4.2, 1.4)));
+    $('s2num').textContent = n + '%';
+    show($('s2num'), t, 4.1, 9, {scale:true}); show($('s2t'), t, 5.0, 9); show($('s2s'), t, 5.8, 9);
+  }
+  // S3 9-12.5
+  if (layer('s3', t, 9, 12.5)) { show($('s3a'), t, 9.2, 12.5); show($('s3b'), t, 9.9, 12.5, {scale:true}); }
+  // S4 12.5-16
+  if (layer('s4', t, 12.5, 16)) {
+    show($('s4logo'), t, 12.6, 16, {scale:true});
+    $('s4logo').style.transform += ` rotate(${(1 - easeOut(p(t, 12.6, 1))) * -90}deg)`;
+    show($('s4name'), t, 13.3, 16); show($('s4tag'), t, 13.9, 16);
+  }
+  // phone features 16-32
+  if (layer('sp', t, 16, 32)) {
+    const phoneIn = back(p(t, 16, .8)), phoneOut = easeInOut(p(t, 31.4, .6));
+    $('phone').style.transform = `translateY(${(1 - phoneIn) * 1400 + phoneOut * 1400}px)`;
+    const caps = [
+      [16, 20, 'بيفكّرك قبل ما<br>الصلاحية تخلص', 'تنبيهات الصلاحية', 'وبيقولك إيه اللي خطر يترمي'],
+      [20, 24, 'الذكاء الاصطناعي<br>بيقولك تحضّر قد إيه', 'التوقعات', 'متجرّب على 456 ألف أوردر حقيقي'],
+      [24, 28, 'والزيادة توصل<br>لجمعية قريبة منك', 'التبرعات', 'من غير ما تتعب نفسك'],
+      [28, 32, 'ومحتار تطبخ إيه؟<br>اسأل الشيف 👩‍🍳', 'اسأل الشيف', 'قوله عندك إيه… يقولك تعمل إيه'],
+    ];
+    for (const [a, b, c, title, s] of caps) if (t >= a && t < b) {
+      $('cap').innerHTML = c; $('subcap').textContent = s; $('apptitle').textContent = title;
+      show($('cap'), t, a + .1, b); show($('subcap'), t, a + .4, b);
+    }
+    const sw = (id, a, b) => { const v = Math.min(easeOut(p(t, a, .35)), 1 - easeInOut(p(t, b - .3, .3))); $(id).style.opacity = v; return v; };
+    sw('f1', 16, 20); sw('f2', 20, 24); sw('f3', 24, 28); sw('f4', 28, 32.5);
+    show($('f1a'), t, 16.6, 30); show($('f1b'), t, 16.9, 30); show($('f1c'), t, 17.2, 30);
+    if (t > 16.6 && t < 20) $('f1a').style.transform = `scale(${1 + .025*Math.sin((t-16.6)*7)})`;
+    document.querySelectorAll('.bar-v').forEach((el, i) => { el.style.height = (+el.dataset.v * 3.4 * easeOut(p(t, 20.4 + i*.12, .6))) + 'px'; });
+    show($('f2stat'), t, 21.6, 30, {scale:true});
+    $('f2num').textContent = Math.round(32 * easeOut(p(t, 21.6, 1.2))) + '%';
+    $('truck').style.right = (40 + 380 * easeInOut(p(t, 24.8, 2.0))) + 'px';
+    show($('f3ok'), t, 26.6, 30, {scale:true});
+    show($('u1'), t, 28.3, 40); show($('r1'), t, 29.0, 40); show($('r2'), t, 29.6, 40); show($('r3'), t, 30.1, 40);
+  }
+  // S9 32-37
+  if (layer('s9', t, 32, 37.5)) {
+    show($('s9logo'), t, 32.1, 40, {scale:true}); show($('s9name'), t, 32.5, 40);
+    show($('s9a'), t, 33.1, 40); show($('s9b'), t, 33.6, 40, {scale:true});
+    show($('s9c'), t, 34.3, 40, {scale:true});
+    $('s9c').style.transform += ` scale(${1 + .03*Math.sin(Math.max(0, t-35)*5)})`;
+    show($('s9d'), t, 34.8, 40);
+  }
+  // final fade to black
+  document.body.style.filter = `brightness(${1 - easeInOut(p(t, 37, .5))})`;
+};
+render(0);
+</script>
+</body>
+</html>

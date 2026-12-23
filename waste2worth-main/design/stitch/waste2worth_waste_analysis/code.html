@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+<meta content="mobile_tab" name="shell-type">
+<link href="https://fonts.googleapis.com" rel="preconnect">
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:ital,wght@0,300..900;1,300..900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<style>
+    @layer base {
+      html, body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
+        background-color: #F5F8F5;
+      }
+      body {
+        overscroll-behavior: none;
+        min-height: max(844px, 100dvh);
+      }
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#006951",
+            "primary-container": "#008467",
+            "on-primary": "#ffffff",
+            "on-primary-container": "#f5fff8",
+            "secondary": "#116b57",
+            "secondary-container": "#a0efd6",
+            "on-secondary": "#ffffff",
+            "on-secondary-container": "#196f5b",
+            "tertiary": "#984135",
+            "tertiary-container": "#b7584b",
+            "on-tertiary": "#ffffff",
+            "on-tertiary-container": "#fffbff",
+            "error": "#DC2626",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "on-error-container": "#93000a",
+            "surface": "#F5F8F5",
+            "surface-dim": "#c6dfdc",
+            "surface-bright": "#e5fffb",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#dff9f5",
+            "surface-container": "#d9f3ef",
+            "surface-container-high": "#d4edea",
+            "surface-container-highest": "#EAF5EF",
+            "on-surface": "#071f1d",
+            "on-surface-variant": "#819391",
+            "outline": "#DCE6E2",
+            "outline-variant": "#EAEFEA",
+            "inverse-surface": "#1e3432",
+            "inverse-on-surface": "#dcf6f2",
+            "inverse-primary": "#68dab6",
+            "primary-fixed": "#85f7d1",
+            "primary-fixed-dim": "#68dab6",
+            "on-primary-fixed": "#002117",
+            "on-primary-fixed-variant": "#00513e",
+            "secondary-fixed": "#a3f2d8",
+            "secondary-fixed-dim": "#87d6bd",
+            "on-secondary-fixed": "#002018",
+            "on-secondary-fixed-variant": "#005140",
+            "tertiary-fixed": "#ffdad5",
+            "tertiary-fixed-dim": "#ffb4a9",
+            "on-tertiary-fixed": "#400101",
+            "on-tertiary-fixed-variant": "#7c2c23",
+            "background": "#e5fffb",
+            "on-background": "#071f1d",
+            "surface-variant": "#cee8e4",
+            "surface-tint": "#006c53"
+          },
+          borderRadius: {
+            DEFAULT: "1rem",
+            lg: "2rem",
+            xl: "3rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem",
+            "space-md": "1rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2rem",
+            "gutter": "1rem",
+            "gutter-desktop": "1.5rem",
+            "margin": "1rem",
+            "margin-desktop": "2rem"
+          },
+          fontFamily: {
+            "body-sm": ["Epilogue"],
+            "body-md": ["Epilogue"],
+            "body-lg": ["Epilogue"],
+            "label-sm": ["Epilogue"],
+            "label-md": ["Epilogue"],
+            "label-lg": ["Epilogue"],
+            "title-md": ["Epilogue"],
+            "title-lg": ["Epilogue"],
+            "headline-sm": ["Epilogue"],
+            "headline-md": ["Epilogue"],
+            "headline-lg": ["Epilogue"]
+          },
+          fontSize: {
+            "label-sm": ["11px", { lineHeight: "14px", fontWeight: "600" }],
+            "label-md": ["12px", { lineHeight: "16px", fontWeight: "600" }],
+            "label-lg": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }],
+            "title-md": ["16px", { lineHeight: "22px", fontWeight: "600" }],
+            "title-lg": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "headline-sm": ["20px", { lineHeight: "26px", fontWeight: "700" }],
+            "headline-md": ["22px", { lineHeight: "28px", fontWeight: "700" }],
+            "headline-lg": ["28px", { lineHeight: "36px", fontWeight: "700" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface text-on-surface flex flex-col min-h-screen antialiased selection:bg-secondary-fixed">
+<header class="fixed top-0 w-full z-50 pt-safe bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]">
+<div class="h-16 px-gutter flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0 flex-1">
+<div class="w-9 h-9 rounded-full bg-surface-container-lowest shadow-[0_2px_8px_rgba(16,39,37,0.06)] flex items-center justify-center p-1 flex-shrink-0">
+<img alt="Waste2Worth official logo" class="h-full w-full object-contain rounded-full" src="https://lh3.googleusercontent.com/aida/ALJJyrBqFPKN1TvDvBL7jsXUDuJgU_tXO3TYYko8q8gHwywl-_jQ2nPSjrb3N5bcBnmQBoFm-WqsA7v9f2JzNl2GQtwKABxe4ykgCSnJ5x9_SVT30reZ6L3n7ja8qth5pXo6MSPmJzXeJmM7aDqd8yMbCasAp0NuCupDjphroqSKU5ORrJmq6n3zGaZyocDrIVbeXL-7jdnUE1hy3XNuD8E6c_HkwjAOEw8DEGeC6p3C5Q">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Waste2Worth</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-surface-container-highest text-secondary font-label-sm text-[10px]">Hub #042</span>
+</div>
+<h1 class="font-title-md text-title-md text-on-surface truncate leading-tight">Waste Analysis</h1>
+</div>
+</div>
+<div class="flex items-center gap-space-xs flex-shrink-0">
+<button aria-label="Notifications" class="w-10 h-10 flex items-center justify-center rounded-full text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span>
+</button>
+<button aria-label="Staff Profile" class="w-9 h-9 rounded-full bg-primary flex items-center justify-center shadow-sm text-on-primary font-label-md text-label-md">
+<span class="material-symbols-outlined text-[20px]">person</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface">
+<div class="flex flex-col w-full pb-6 px-margin">
+<!-- Page Context Subtitle & Tagline -->
+<div class="pt-space-md pb-space-sm flex flex-col gap-0.5">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Analytics &amp; Insights</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span> Live Sync
+      </span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Understand your waste and improve your operations.</p>
+</div>
+<!-- Filter & Metadata Bar -->
+<div class="bg-surface-container-lowest rounded-lg p-space-md shadow-sm mb-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between gap-space-sm">
+<button class="flex items-center gap-1.5 bg-surface-container-highest px-3 py-1.5 rounded-full text-secondary font-label-md text-label-md active:scale-95 transition-transform text-left min-w-0">
+<span class="material-symbols-outlined text-[16px] flex-shrink-0">store</span>
+<span class="truncate font-semibold text-on-surface">Downtown Main Branch</span>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant flex-shrink-0">expand_more</span>
+</button>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm flex-shrink-0">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>08:30 AM</span>
+</div>
+</div>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[15px] text-primary">calendar_today</span>
+<span class="font-medium text-on-surface">01 Mar – 28 Mar 2026</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded-full font-medium">Food Provider</span>
+</div>
+</div>
+<!-- Summary Metrics (2x2 Grid) -->
+<div class="grid grid-cols-2 gap-2 mb-space-sm">
+<div class="bg-surface-container-lowest rounded-DEFAULT p-2.5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Total Prepared</span>
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[13px]">soup_kitchen</span>
+</div>
+</div>
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-sm text-[18px] text-on-surface font-bold tracking-tight">4,850</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">kg</span>
+</div>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Base throughput</span>
+</div>
+<div class="bg-surface-container-lowest rounded-DEFAULT p-2.5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Total Sold</span>
+<div class="w-6 h-6 rounded-full bg-secondary-container/50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[13px]">shopping_bag</span>
+</div>
+</div>
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-sm text-[18px] text-primary font-bold tracking-tight">4,220</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">kg</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-[11px] text-primary font-bold">87.0%</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">recovered</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-DEFAULT p-2.5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Total Wasted</span>
+<div class="w-6 h-6 rounded-full bg-tertiary-fixed/60 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[13px]">delete_sweep</span>
+</div>
+</div>
+<div class="flex items-baseline gap-0.5">
+<span class="font-headline-sm text-[18px] text-tertiary font-bold tracking-tight">630</span>
+<span class="font-label-sm text-[11px] text-on-surface-variant">kg</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-[11px] text-tertiary font-bold">13.0%</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">unutilized</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-DEFAULT p-2.5 shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="flex items-center justify-between mb-0.5">
+<span class="font-label-sm text-[11px] text-on-surface-variant">Waste Rate</span>
+<div class="w-6 h-6 rounded-full bg-secondary-container/40 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[13px]">trending_down</span>
+</div>
+</div>
+<div class="flex items-baseline">
+<span class="font-headline-sm text-[18px] text-on-surface font-bold tracking-tight">13.0%</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="inline-flex items-center text-primary font-label-sm text-[10px] font-bold bg-surface-container-highest px-1 py-0.2 rounded">
+          ↓ -2.4%
+        </span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">vs last mo</span>
+</div>
+</div>
+</div>
+<!-- Waste Overview: Compact Donut Chart -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-3 shadow-sm mb-space-sm">
+<div class="flex items-center justify-between mb-2">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<h2 class="font-title-md text-[14px] text-on-surface font-bold">Recovery Balance</h2>
+</div>
+<span class="font-label-sm text-[10px] text-on-surface-variant">March Cycle</span>
+</div>
+<div class="flex items-center justify-between gap-3 py-1">
+<div class="relative w-20 h-20 flex-shrink-0 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
+<circle cx="50" cy="50" fill="transparent" r="38" stroke="#EAF5EF" stroke-width="12"></circle>
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="38" stroke="#159B7A" stroke-dasharray="207.72 238.76" stroke-linecap="round" stroke-width="12"></circle>
+<circle class="transition-all duration-1000 ease-out" cx="50" cy="50" fill="transparent" r="38" stroke="#E06D53" stroke-dasharray="27 238.76" stroke-dashoffset="-211.72" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+<span class="font-headline-sm text-[15px] text-on-surface font-extrabold leading-none">630</span>
+<span class="font-label-sm text-[9px] text-tertiary font-bold uppercase tracking-wider">kg loss</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 flex-1 min-w-0">
+<div class="bg-surface-container-highest/60 rounded p-1.5 px-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#159B7A] flex-shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-[12px] text-on-surface truncate font-semibold">Sold &amp; Diverted</span>
+<span class="font-body-sm text-[10px] text-on-surface-variant">4,220 kg</span>
+</div>
+</div>
+<span class="font-label-lg text-[13px] text-primary font-bold ml-1">87%</span>
+</div>
+<div class="bg-tertiary-fixed/30 rounded p-1.5 px-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 min-w-0">
+<span class="w-2.5 h-2.5 rounded-full bg-[#E06D53] flex-shrink-0"></span>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-[12px] text-on-surface truncate font-semibold">Discarded</span>
+<span class="font-body-sm text-[10px] text-tertiary">630 kg</span>
+</div>
+</div>
+<span class="font-label-lg text-[13px] text-tertiary font-bold ml-1">13%</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Waste by Category (Horizontal Bar Chart) -->
+<div class="bg-surface-container-lowest rounded-DEFAULT p-3 shadow-sm mb-space-sm">
+<div class="flex items-center justify-between mb-2.5">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-primary text-[18px]">bar_chart</span>
+<h2 class="font-title-md text-[14px] text-on-surface font-bold">Waste by Category</h2>
+</div>
+<span class="font-label-sm text-[11px] text-primary font-semibold cursor-pointer hover:underline">Top 3 • View All</span>
+</div>
+<div class="space-y-2">
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between font-label-md text-[11px]">
+<span class="text-on-surface flex items-center gap-1 font-semibold truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0"></span>
+Vegetables &amp; Fresh Produce
+</span>
+<div class="text-right flex-shrink-0">
+<span class="text-on-surface font-bold">280 kg</span>
+<span class="text-on-surface-variant font-normal ml-0.5">(44%)</span>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 70%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between font-label-md text-[11px]">
+<span class="text-on-surface flex items-center gap-1 font-semibold truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary flex-shrink-0"></span>
+Bakery &amp; Artisanal Pastries
+</span>
+<div class="text-right flex-shrink-0">
+<span class="text-on-surface font-bold">195 kg</span>
+<span class="text-on-surface-variant font-normal ml-0.5">(31%)</span>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 50%;"></div>
+</div>
+</div>
+<div class="flex flex-col gap-0.5">
+<div class="flex items-center justify-between font-label-md text-[11px]">
+<span class="text-on-surface flex items-center gap-1 font-semibold truncate">
+<span class="w-1.5 h-1.5 rounded-full bg-[#159B7A]/70 flex-shrink-0"></span>
+Dairy &amp; Chilled Products
+</span>
+<div class="text-right flex-shrink-0">
+<span class="text-on-surface font-bold">95 kg</span>
+<span class="text-on-surface-variant font-normal ml-0.5">(15%)</span>
+</div>
+</div>
+<div class="w-full h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-[#159B7A]/70 rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Identified Patterns & Root Cause Cards -->
+<div class="flex flex-col gap-2 mb-space-sm">
+<div class="bg-surface-container-lowest rounded-DEFAULT p-3 shadow-sm">
+<div class="flex items-center gap-1.5 mb-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-highest flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[15px]">insights</span>
+</div>
+<h3 class="font-title-md text-[13px] text-on-surface font-bold">Key Patterns Identified</h3>
+</div>
+<ul class="space-y-1.5">
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[15px] flex-shrink-0">eco</span>
+<span class="font-body-sm text-[12px] text-on-surface leading-tight truncate">
+<strong class="font-semibold text-primary">Vegetables (44.4%)</strong>: Rapid &lt;48h shelf life degradation.
+</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[15px] flex-shrink-0">event_repeat</span>
+<span class="font-body-sm text-[12px] text-on-surface leading-tight truncate">
+<strong class="font-semibold text-on-surface">Bakery surplus</strong>: Peaks systematically on Tue &amp; Thu.
+</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[15px] flex-shrink-0">warehouse</span>
+<span class="font-body-sm text-[12px] text-on-surface leading-tight truncate">
+<strong class="font-semibold text-on-surface">Weekend batches</strong>: Overstock drives recurring Mon expiries.
+</span>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-highest rounded-DEFAULT p-2.5 shadow-sm border-l-4 border-primary flex items-start gap-2.5">
+<div class="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary flex-shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div class="flex flex-col min-w-0 flex-1">
+<div class="flex items-center justify-between gap-1">
+<span class="font-label-sm text-[10px] uppercase tracking-wider text-primary font-bold">Root Cause • High Impact</span>
+</div>
+<p class="font-label-md text-[12px] text-on-surface font-bold leading-tight truncate">Mid-week bakery order volume mismatch</p>
+<p class="font-body-sm text-[11px] text-on-surface-variant leading-snug mt-0.5">
+<strong class="text-primary font-semibold">Fix:</strong> Cut prep by 15% on Wed; trigger markdowns 6h prior to close.
+</p>
+</div>
+</div>
+</div>
+<!-- Primary Action Button -->
+<button class="w-full h-10 rounded-full bg-[#159B7A] text-on-primary font-label-md text-[13px] flex items-center justify-center gap-1.5 shadow-[0_4px_14px_rgba(21,155,122,0.25)] hover:bg-primary transition-all active:scale-[0.98]" id="view-report-btn">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+<span>View Full Operational Report</span>
+</button>
+</div>
+<script>
+  // Dynamic interaction feedback for operational button
+  const reportBtn = document.getElementById('view-report-btn');
+  if (reportBtn) {
+    reportBtn.addEventListener('click', function() {
+      const originalText = this.innerHTML;
+      this.innerHTML = '<span class="material-symbols-outlined text-[18px] animate-spin">refresh</span><span>Compiling March Summary...</span>';
+      setTimeout(() => {
+        this.innerHTML = originalText;
+      }, 1200);
+    });
+  }
+
+  // Update navigation highlight state for shell synchronization
+  document.querySelectorAll('nav a').forEach(item => {
+    if (item.getAttribute('data-path') === 'reports') {
+      item.classList.add('text-primary');
+      item.classList.remove('text-on-surface-variant');
+      const icon = item.querySelector('.material-symbols-outlined');
+      if (icon) icon.style.fontVariationSettings = "'FILL' 1";
+    }
+  });
+</script>
+</main>
+<nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface/90 backdrop-blur-xl shadow-[0_-4px_20px_rgba(16,39,37,0.06)]" data-active-classes="text-primary font-label-md font-semibold">
+<div class="h-16 px-space-xs flex items-center justify-around">
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="dashboard" href="#">
+<span class="material-symbols-outlined text-[22px]">dashboard</span>
+<span class="font-label-sm text-label-sm">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="inventory" href="#">
+<span class="material-symbols-outlined text-[22px]">inventory_2</span>
+<span class="font-label-sm text-label-sm">Inventory</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="donations" href="#">
+<span class="material-symbols-outlined text-[22px]">volunteer_activism</span>
+<span class="font-label-sm text-label-sm">Donations</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="reports" href="#">
+<span class="material-symbols-outlined text-[22px]">query_stats</span>
+<span class="font-label-sm text-label-sm">Reports</span>
+</a>
+<a class="flex flex-col items-center justify-center flex-1 h-full min-w-[44px] text-on-surface-variant hover:text-on-surface transition-colors gap-0.5" data-path="profile" href="#">
+<span class="material-symbols-outlined text-[22px]">store</span>
+<span class="font-label-sm text-label-sm">Profile</span>
+</a>
+</div>
+</nav>
+
+
+</body></html>

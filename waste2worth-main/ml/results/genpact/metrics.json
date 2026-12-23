@@ -1,0 +1,81 @@
+{
+  "dataset": {
+    "name": "Genpact Food Demand Forecasting (Analytics Vidhya hackathon, via Kaggle)",
+    "rows": 456548,
+    "weeks": 145,
+    "centres": 77,
+    "meals": 51,
+    "train_weeks": "1-135",
+    "test_weeks": "136-145",
+    "test_rows": 32821
+  },
+  "results": [
+    {
+      "model": "Naive (same as last week)",
+      "item_WAPE_%": 34.807,
+      "planning_WAPE_%": 22.603,
+      "MAE": 79.117,
+      "RMSE": 136.084,
+      "R2": 0.758,
+      "over_prepared_%": 18.103,
+      "shortage_%": 16.703
+    },
+    {
+      "model": "Moving average (4 weeks)",
+      "item_WAPE_%": 35.936,
+      "planning_WAPE_%": 23.992,
+      "MAE": 81.684,
+      "RMSE": 162.555,
+      "R2": 0.655,
+      "over_prepared_%": 20.118,
+      "shortage_%": 15.818
+    },
+    {
+      "model": "Linear Regression",
+      "item_WAPE_%": 35.746,
+      "planning_WAPE_%": 23.184,
+      "MAE": 81.252,
+      "RMSE": 129.295,
+      "R2": 0.781,
+      "over_prepared_%": 19.201,
+      "shortage_%": 16.545
+    },
+    {
+      "model": "Random Forest",
+      "item_WAPE_%": 29.918,
+      "planning_WAPE_%": 19.208,
+      "MAE": 68.004,
+      "RMSE": 138.371,
+      "R2": 0.75,
+      "over_prepared_%": 16.515,
+      "shortage_%": 13.403
+    },
+    {
+      "model": "XGBoost",
+      "item_WAPE_%": 29.574,
+      "planning_WAPE_%": 19.174,
+      "MAE": 67.222,
+      "RMSE": 118.034,
+      "R2": 0.818,
+      "over_prepared_%": 12.21,
+      "shortage_%": 17.364
+    }
+  ],
+  "best_model": "XGBoost",
+  "planning_wape_pct": 19.174,
+  "item_wape_pct": 29.574,
+  "r2": 0.818,
+  "over_preparation_naive_pct": 18.103,
+  "over_preparation_model_pct": 12.21,
+  "waste_avoided_pct": 32.55261558857648,
+  "objective1_met": true,
+  "objective4_met": true,
+  "top_features": {
+    "ewm": 31.04,
+    "emailer_for_promotion": 24.79,
+    "lag1": 9.94,
+    "roll8": 7.39,
+    "price_change": 4.71,
+    "homepage_featured": 4.62
+  }
+}
