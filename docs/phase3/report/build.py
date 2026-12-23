@@ -243,9 +243,8 @@ for ch in chapters:
 </section>''')
 
 # ---------- cover ----------
-team = [('Bsmala Mohamed Abdulhamid', '241009208'), ('Shrook Alaa Fakhri', '241009250'), ('Mariam Salah Eldeen', '241008727'),
-        ('Omnia Safwat Mohamed Shrif', '242008502'), ('Shimaa Ahmed Mohamed Mahmoud', '241008863'), ('Hassan Mahmoud Hassan', '231008940'),
-        ('Alhussien Mahmoud Hussien', '241009243'), ('Ahmed Esmat', '14101153')]
+team = [('Habiba Sherif Mahmoud', '241009007'), ('Shrook Alaa Fakhri', '241009250'), ('Mariam Salah Eldeen', '241008727'), ('Lina Mahmoud Abdelnabi', '241009373'),
+        ('Shimaa Ahmed Mohamed Mahmoud', '241008863'), ('Bassent nagi anwer', '241008792'), ('Bassant nasr ayad', '241008973'), ('nada Khaled bin Alwalid', '241009016')]
 team_html = ''.join(f'<div class="tm"><span class="av">{n.split()[0][0]}{n.split()[-1][0]}</span><span class="tn">{n}</span><span class="ti">{i}</span></div>' for n, i in team)
 
 cover = f'''<section class="cover">
